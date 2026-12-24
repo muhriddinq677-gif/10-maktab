@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Challenge</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5fb;color:#17243b;font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#10264c,#2866b4);color:white;text-align:center;padding:24px 12px;border-bottom:6px solid #e63c50}
+.flag{font-size:38px}
+header h1{margin:8px 0;font-size:28px}
+header p{margin:0;color:#dce8ff}
+.container{max-width:850px;margin:25px auto;padding:0 14px}
+.panel{background:white;border-radius:22px;padding:22px;box-shadow:0 7px 25px #1b37651a}
+.menu{text-align:center}
+.menu h2{font-size:24px}
+.menu>p{color:#68758b;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}
+.mode{border:0;border-radius:19px;padding:22px 10px;color:white;cursor:pointer;min-height:165px;transition:.2s}
+.mode:hover{transform:translateY(-4px)}
+.mode.one{background:linear-gradient(135deg,#2459a5,#3988e8)}
+.mode.two{background:linear-gradient(135deg,#d93650,#f06b78)}
+.mode.three{background:linear-gradient(135deg,#087d70,#19b49c)}
+.mode .emoji{font-size:35px}
+.mode h3{font-size:17px;margin:10px 0}
+.mode p{font-size:13px;color:white;margin:0}
+.links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+a,.back{display:inline-block;text-decoration:none;border:0;background:#eaf0fa;color:#234a83;padding:12px 17px;border-radius:12px;font-weight:bold;cursor:pointer;font-size:14px}
+.topbar{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:15px}
+.info{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:#edf3fc;padding:9px 13px;border-radius:30px;font-size:13px;font-weight:bold}
+.progress-wrap{background:#e7edf6;height:9px;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress{height:100%;background:#2d73ce;width:0%;transition:.3s}
+.question-card{background:linear-gradient(135deg,#fff,#f4f7ff);border:2px solid #e6edf8;border-radius:23px;padding:24px;margin-top:18px;min-height:175px}
+.question-number{color:#3472bd;font-size:13px;font-weight:bold}
+.question{font-size:23px;line-height:1.5;margin:16px 0;font-weight:bold}
+.hint{color:#78869d;font-size:14px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.answer{border:2px solid #e2e9f3;background:white;border-radius:15px;padding:16px;text-align:left;font-size:16px;font-weight:bold;color:#24334d;cursor:pointer;min-height:58px}
+.answer:hover{border-color:#397bd0;background:#f1f6ff}
+.answer.correct{background:#e2f8eb;border-color:#27a45e;color:#14753d}
+.answer.wrong{background:#fff0f0;border-color:#df4c59;color:#b52d3b}
+.answer:disabled{cursor:default}
+.write-box{margin-top:22px}
+.write-box input{width:100%;padding:17px;border:2px solid #dce5f1;border-radius:14px;font-size:17px;outline:none}
+.write-box input:focus{border-color:#3476c9}
+.action{border:0;background:#2459a5;color:white;padding:14px 23px;border-radius:13px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:13px}
+.action:disabled{opacity:.5;cursor:not-allowed}
+.feedback{margin-top:16px;padding:14px;border-radius:13px;font-weight:bold;display:none;line-height:1.5}
+.feedback.good{display:block;background:#e3f8eb;color:#14753d}
+.feedback.bad{display:block;background:#fff0f0;color:#b52d3b}
+.next-row{display:flex;justify-content:flex-end;margin-top:18px}
+.exit{background:#fff0f0;color:#bd3442}
+.result{text-align:center}
+.result .big{font-size:55px}
+.result h2{font-size:27px}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:25px 0}
+.result-box{background:#f0f5fc;padding:17px 8px;border-radius:15px}
+.result-box strong{display:block;font-size:24px;color:#2459a5}
+.result-box span{font-size:12px;color:#65738b}
+.hidden{display:none!important}
+.footer{text-align:center;color:#8b96a8;font-size:12px;padding:25px}
+@media(max-width:650px){.cards{grid-template-columns:1fr}.mode{min-height:125px}.answers{grid-template-columns:1fr}.question{font-size:20px}.panel{padding:17px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="flag">🇬🇧</div>
+ <h1>ENGLISH CHALLENGE</h1>
+ <p>Ingliz tilini sinab ko‘r!</p>
+</header>
+
+<div class="container">
+
+<section class="panel menu" id="menu">
+ <h2>Ingliz tili bilimlaringni tekshir!</h2>
+ <p>Jami 100 ta savol. Uchta bo‘limdan birini tanla!</p>
+
+ <div class="cards">
+  <button class="mode one" onclick="startGame('test')">
+   <div class="emoji">📝</div>
+   <h3>TESTLAR</h3>
+   <p>50 ta test savoli</p>
+  </button>
+
+  <button class="mode two" onclick="startGame('fill')">
+   <div class="emoji">✏️</div>
+   <h3>BO‘SH JOYNI TO‘LDIR</h3>
+   <p>25 ta tushib qolgan so‘z</p>
+  </button>
+
+  <button class="mode three" onclick="startGame('write')">
+   <div class="emoji">📚</div>
+   <h3>YOZMA SAVOLLAR</h3>
+   <p>25 ta yozma savol</p>
+  </button>
+ </div>
+
+ <div class="links">
+  <a href="index.html">🏠 Asosiy sahifa</a>
+  <a href="oyinlar.html">🎮 O‘yinlar</a>
+ </div>
+</section>
+
+<section class="panel hidden" id="game">
+ <div class="topbar">
+  <button class="back exit" onclick="exitGame()">✕ Chiqish</button>
+  <div class="info">
+   <div class="pill" id="modeLabel">TEST</div>
+   <div class="pill">⭐ Ball: <span id="score">0</span></div>
+  </div>
+ </div>
+
+ <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+
+ <div class="topbar">
+  <span class="pill" id="counter">1 / 50</span>
+  <span class="pill">To‘g‘ri: +10 | Xato: +1</span>
+ </div>
+
+ <div class="question-card">
+  <div class="question-number" id="qNumber">QUESTION 01</div>
+  <div class="question" id="question"></div>
+  <div class="hint" id="hint"></div>
+ </div>
+
+ <div class="answers" id="answers"></div>
+
+ <div class="write-box hidden" id="writeBox">
+  <input id="userAnswer" type="text" placeholder="Javobingizni yozing..." autocomplete="off">
+  <button class="action" id="checkBtn" onclick="checkWritten()">Javobni tekshirish</button>
+ </div>
+
+ <div class="feedback" id="feedback"></div>
+
+ <div class="next-row">
+  <button class="action hidden" id="nextBtn" onclick="nextQuestion()">Keyingi savol ➜</button>
+ </div>
+</section>
+
+<section class="panel result hidden" id="result">
+ <div class="big">🏆</div>
+ <h2 id="resultTitle">Ajoyib!</h2>
+ <p id="resultText">Bo‘lim yakunlandi.</p>
+ <div class="result-grid">
+  <div class="result-box"><strong id="rightCount">0</strong><span>To‘g‘ri</span></div>
+  <div class="result-box"><strong id="wrongCount">0</strong><span>Noto‘g‘ri</span></div>
+  <div class="result-box"><strong id="finalScore">0</strong><span>Jami ball</span></div>
+ </div>
+ <button class="action" onclick="restartGame()">🔄 Qayta boshlash</button>
+ <button class="action exit" onclick="backMenu()">Menyuga qaytish</button>
+ <div class="links">
+  <a href="index.html">🏠 Asosiy sahifa</a>
+  <a href="oyinlar.html">🎮 O‘yinlar</a>
+ </div>
+</section>
+
+</div>
+<div class="footer">ENGLISH CHALLENGE • Bilimingni sinab ko‘r!</div>
+
+<script>
+const tests = [
+["What is the plural of 'child'?","children",["childs","childes","childrens"]],
+["Choose the correct sentence.","She goes to school every day.",["She go to school every day.","She going to school every day.","She gone to school every day."]],
+["What is the past form of 'go'?","went",["goed","gone","going"]],
+["What does 'beautiful' mean?","Chiroyli",["Yomon","Tez","Katta"]],
+["Choose the correct article: ___ apple.","an",["a","the","no article"]],
+["What is the opposite of 'expensive'?","cheap",["rich","costly","large"]],
+["Choose the correct pronoun: Ali is my friend. ___ is kind.","He",["She","It","They"]],
+["What is the plural of 'mouse'?","mice",["mouses","mousees","mices"]],
+["Choose the correct form: I ___ reading now.","am",["is","are","be"]],
+["What does 'library' mean?","Kutubxona",["Do‘kon","Maktab","Shifoxona"]],
+["Choose the past form: She ___ a book yesterday.","read",["reads","reading","is read"]],
+["Which word is an adjective?","happy",["run","quickly","teacher"]],
+["Choose the correct sentence.","They are playing football.",["They is playing football.","They am playing football.","They playing football."]],
+["What is the opposite of 'early'?","late",["fast","quick","first"]],
+["Complete: There ___ two books on the table.","are",["is","am","be"]],
+["What does 'usually' mean?","Odatda",["Hech qachon","Hozir","Kecha"]],
+["Choose the comparative form of 'tall'.","taller",["more tall","tallest","tallier"]],
+["What is the past form of 'buy'?","bought",["buyed","buys","buying"]],
+["Choose the correct possessive: This is ___ bag.","my",["me","I","mine is"]],
+["Which one is a fruit?","grape",["carrot","potato","onion"]],
+["Complete: I have lived here ___ 2020.","since",["for","at","on"]],
+["Choose the superlative of 'good'.","best",["goodest","better","more good"]],
+["What does 'careful' mean?","Ehtiyotkor",["Dangasa","Xafa","Shovqinli"]],
+["Choose the correct question.","Where do you live?",["Where you live?","Where does you live?","Where are you live?"]],
+["Complete: If it rains, we ___ stay home.","will",["would have","are","did"]],
+["What is the opposite of 'dangerous'?","safe",["difficult","dark","strong"]],
+["Choose the correct form: He ___ English very well.","speaks",["speak","speaking","spoken"]],
+["What is the plural of 'tooth'?","teeth",["tooths","toothes","toothies"]],
+["Choose the preposition: I was born ___ May.","in",["on","at","by"]],
+["What does 'borrow' mean?","Qarzga olmoq",["Sotmoq","Berib yubormoq","Yasamoq"]],
+["Complete: She is interested ___ music.","in",["on","at","for"]],
+["Which word is an adverb?","slowly",["slow","slowness","slower"]],
+["Choose the correct sentence.","I have never been to London.",["I never have be to London.","I has never been to London.","I never was been to London."]],
+["What is the past form of 'teach'?","taught",["teached","teach","teaching"]],
+["Complete: How ___ sugar do you need?","much",["many","few","some"]],
+["What does 'journey' mean?","Sayohat",["Dars","Ovqat","Do‘stlik"]],
+["Choose the correct form: They ___ finished their work.","have",["has","is","was"]],
+["What is the opposite of 'noisy'?","quiet",["busy","crowded","loud"]],
+["Complete: You ___ wear a seat belt.","must",["might to","can to","must to"]],
+["Choose the correct form: I enjoy ___ books.","reading",["read","to reading","reads"]],
+["What does 'improve' mean?","Yaxshilamoq",["Unutmoq","Yo‘qotmoq","Yashirmoq"]],
+["Choose the correct sentence.","There is some milk in the fridge.",["There are some milk in the fridge.","There be some milk in the fridge.","There am some milk in the fridge."]],
+["Complete: She has worked here ___ five years.","for",["since","from","during"]],
+["What is the opposite of 'remember'?","forget",["repeat","understand","learn"]],
+["Choose the correct question tag: You are a student, ___?","aren't you",["are you","isn't you","don't you"]],
+["What does 'environment' mean?","Atrof-muhit",["Imtihon","Imkoniyat","Mashg‘ulot"]],
+["Complete: Neither Ali nor Vali ___ at home.","is",["are","am","be"]],
+["Choose the correct form: This is the ___ film I have seen.","best",["good","better","more good"]],
+["What does 'achievement' mean?","Yutuq",["Muammo","Xato","Savol"]],
+["Choose the correct past form of 'begin'.","began",["beginned","begun","beginning"]]
+];
+
+const fillQuestions = [
+["I ___ a student.","am"],
+["She ___ to school every day.","goes"],
+["They ___ playing football now.","are"],
+["He ___ my brother.","is"],
+["We ___ happy today.","are"],
+["I ___ breakfast every morning.","eat"],
+["My mother ___ a teacher.","is"],
+["Yesterday, I ___ to the park.","went"],
+["There ___ a book on the table.","is"],
+["There ___ three apples in the basket.","are"],
+["She ___ English very well.","speaks"],
+["I have ___ my homework.","finished"],
+["He ___ TV every evening.","watches"],
+["We ___ football yesterday.","played"],
+["The sun ___ in the east.","rises"],
+["I am interested ___ music.","in"],
+["She is taller ___ me.","than"],
+["They have lived here ___ 2020.","since"],
+["You ___ study hard.","should"],
+["I ___ never seen this film.","have"],
+["If I study, I ___ pass the exam.","will"],
+["He is good ___ mathematics.","at"],
+["My father ___ a car.","has"],
+["Water ___ at 100 degrees Celsius.","boils"],
+["I enjoy ___ books.","reading"]
+];
+
+const writtenQuestions = [
+["Translate into English: Men o‘quvchiman.","I am a student",["I'm a student"]],
+["Translate into English: U mening akam.","He is my brother",["He's my brother"]],
+["What is the English word for 'Kitob'?","book"],
+["What is the English word for 'Maktab'?","school"],
+["Translate: Men ingliz tilini o‘rganaman.","I learn English",["I study English"]],
+["What is the past form of 'eat'?","ate"],
+["Write the plural of 'foot'.","feet"],
+["Translate: Bugun havo yaxshi.","The weather is good today",["Today the weather is good"]],
+["What is the opposite of 'hot'?","cold"],
+["Complete: She ___ tennis every Sunday.","plays"],
+["Translate: Mening ismim Ali.","My name is Ali"],
+["What is the past form of 'write'?","wrote"],
+["Write the plural of 'woman'.","women"],
+["What is the English word for 'Oila'?","family"],
+["Complete: They ___ happy.","are"],
+["Translate: Men kecha uyda edim.","I was at home yesterday"],
+["What is the opposite of 'strong'?","weak"],
+["What is the English word for 'Do‘st'?","friend"],
+["Complete: He ___ a new bicycle.","has"],
+["Translate: Biz futbol o‘ynayapmiz.","We are playing football"],
+["What is the past form of 'see'?","saw"],
+["Write the comparative form of 'big'.","bigger"],
+["What is the English word for 'Kutubxona'?","library"],
+["Complete: I ___ not like coffee.","do",["don't"]],
+["Translate: Ular Londonda yashaydi.","They live in London"]
+];
+
+let currentType="test";
+let questions=[];
+let index=0;
+let score=0;
+let right=0;
+let wrong=0;
+let answered=false;
+
+const $=id=>document.getElementById(id);
+
+function shuffle(array){
+ const copy=[...array];
+ for(let i=copy.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [copy[i],copy[j]]=[copy[j],copy[i]];
+ }
+ return copy;
+}
+
+function startGame(type){
+ currentType=type;
+ if(type==="test")questions=shuffle(tests);
+ if(type==="fill")questions=shuffle(fillQuestions);
+ if(type==="write")questions=shuffle(writtenQuestions);
+ index=0;score=0;right=0;wrong=0;
+ $("menu").classList.add("hidden");
+ $("result").classList.add("hidden");
+ $("game").classList.remove("hidden");
+ $("modeLabel").textContent=type==="test"?"📝 50 TA TEST":type==="fill"?"✏️ 25 TA BO‘SH JOY":"📚 25 TA YOZMA";
+ showQuestion();
+}
+
+function showQuestion(){
+ answered=false;
+ const q=questions[index];
+ const total=questions.length;
+ $("counter").textContent=(index+1)+" / "+total;
+ $("qNumber").textContent="QUESTION "+String(index+1).padStart(2,"0");
+ $("question").textContent=q[0];
+ $("score").textContent=score;
+ $("progress").style.width=(index/total*100)+"%";
+ $("feedback").className="feedback";
+ $("feedback").textContent="";
+ $("nextBtn").classList.add("hidden");
+ $("answers").innerHTML="";
+ $("writeBox").classList.add("hidden");
+
+ if(currentType==="test"){
+  $("hint").textContent="To‘g‘ri javobni tanlang.";
+  const options=shuffle([q[1],...q[2]]);
+  options.forEach((option,i)=>{
+   const btn=document.createElement("button");
+   btn.className="answer";
+   btn.textContent=String.fromCharCode(65+i)+". "+option;
+   btn.onclick=()=>checkTest(btn,option,q[1]);
+   $("answers").appendChild(btn);
+  });
+ }else{
+  $("hint").textContent=currentType==="fill"?"Bo‘sh joyga tushib qolgan bitta so‘zni yozing.":"Savolga ingliz tilida javob yozing.";
+  $("writeBox").classList.remove("hidden");
+  $("userAnswer").value="";
+  $("userAnswer").disabled=false;
+  $("checkBtn").disabled=false;
+ }
+}
+
+function normalize(str){
+ return str.toLowerCase().trim()
+ .replace(/[’‘`]/g,"'")
+ .replace(/[.,!?;:]/g,"")
+ .replace(/\s+/g," ");
+}
+
+function showFeedback(ok,correctAnswer){
+ const box=$("feedback");
+ box.className="feedback "+(ok?"good":"bad");
+ box.textContent=ok?"✅ To‘g‘ri! +10 ball":"❌ Noto‘g‘ri! To‘g‘ri javob: "+correctAnswer+" (+1 ball)";
+}
+
+function finishAnswer(ok,correctAnswer){
+ if(answered)return;
+ answered=true;
+ if(ok){right++;score+=10;}
+ else{wrong++;score+=1;}
+ $("score").textContent=score;
+ showFeedback(ok,correctAnswer);
+ $("nextBtn").classList.remove("hidden");
+ $("nextBtn").textContent=index===questions.length-1?"Natijani ko‘rish 🏆":"Keyingi savol ➜";
+}
+
+function checkTest(selected,answer,correct){
+ document.querySelectorAll(".answer").forEach(btn=>{
+  btn.disabled=true;
+  if(btn.textContent.slice(3)===correct)btn.classList.add("correct");
+ });
+ if(answer!==correct)selected.classList.add("wrong");
+ finishAnswer(answer===correct,correct);
+}
+
+function checkWritten(){
+ if(answered)return;
+ const q=questions[index];
+ const user=normalize($("userAnswer").value);
+ if(!user){$("userAnswer").focus();return;}
+ const accepted=[q[1],...(q[2]||[])].map(normalize);
+ const ok=accepted.includes(user);
+ $("userAnswer").disabled=true;
+ $("checkBtn").disabled=true;
+ finishAnswer(ok,q[1]);
+}
+
+$("userAnswer").addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!answered)checkWritten();
+});
+
+function nextQuestion(){
+ if(!answered)return;
+ index++;
+ if(index>=questions.length)showResult();
+ else showQuestion();
+}
+
+function showResult(){
+ $("game").classList.add("hidden");
+ $("result").classList.remove("hidden");
+ $("rightCount").textContent=right;
+ $("wrongCount").textContent=wrong;
+ $("finalScore").textContent=score;
+ $("resultTitle").textContent=right>=questions.length*.8?"Ajoyib natija! 🎉":right>=questions.length*.5?"Yaxshi natija! 👏":"Yana mashq qil! 💪";
+ $("resultText").textContent="Siz "+questions.length+" ta savolni yakunladingiz.";
+}
+
+function restartGame(){startGame(currentType);}
+
+function backMenu(){
+ $("result").classList.add("hidden");
+ $("game").classList.add("hidden");
+ $("menu").classList.remove("hidden");
+}
+
+function exitGame(){
+ if(confirm("O‘yindan chiqmoqchimisiz? Natijangiz saqlanmaydi.")){
+  backMenu();
+ }
+}
+</script>
+</body>
+</html>

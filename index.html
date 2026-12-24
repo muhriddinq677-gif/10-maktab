@@ -61,7 +61,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #f59e0b}
 .blue{background:#e1f0ff}
 .footer{background:#fff;border-top:1px solid #e5e8f6;padding:22px clamp(15px,3vw,45px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:#7b849d;font-size:13px}
 .footer a{color:inherit;font:inherit;text-decoration:none}
-.logout{background:#ffe7eb;color:#bd314b;border-radius:12px;padding:12px;font-weight:700}
+.logout-link{color:#9aa2b5;font-size:13px;text-decoration:none;cursor:pointer;border:0;background:transparent;padding:0}
+.logout-link:hover{color:#bd314b;text-decoration:underline}
 .score-row{display:flex;align-items:center;gap:12px;background:#f4f5ff;border-radius:14px;padding:13px;margin:10px 0}
 .score-row.mine{background:#e9e8ff;outline:2px solid #8177ed}
 .score-rank{font-size:23px;width:36px;text-align:center;flex-shrink:0}
@@ -71,6 +72,49 @@ button:focus-visible,a:focus-visible{outline:3px solid #f59e0b}
 .score-info small{display:block;color:#7b849d}
 .score-points{background:#ffedba;padding:8px;border-radius:10px;font-weight:800;white-space:nowrap}
 .score-summary{background:#fff4d0;padding:15px;border-radius:14px;margin:17px 0;line-height:1.8}
+
+/* PROFILNI O‘CHIRISH OYNASI */
+.delete-modal{
+ position:fixed;
+ inset:0;
+ z-index:100;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+ background:#101832a8;
+}
+.delete-modal.show{display:flex}
+.delete-box{
+ width:min(420px,100%);
+ background:white;
+ color:#253153;
+ padding:25px;
+ border-radius:22px;
+ box-shadow:0 20px 60px #0003;
+ animation:modalIn .2s ease;
+}
+@keyframes modalIn{
+ from{opacity:0;transform:translateY(12px) scale(.97)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+.delete-icon{
+ width:55px;height:55px;
+ display:grid;place-items:center;
+ border-radius:16px;
+ background:#ffe8ec;
+ font-size:28px;
+ margin-bottom:15px;
+}
+.delete-box h2{font-size:21px;margin:0 0 12px}
+.delete-box p{color:#737d96;line-height:1.65;margin-bottom:20px}
+.delete-actions{display:flex;gap:10px}
+.delete-actions button{
+ flex:1;padding:13px;border-radius:12px;font-weight:750
+}
+.cancel-delete{background:#eef1fa;color:#34405f}
+.confirm-delete{background:#e74661;color:white}
+
 @media(max-width:740px){
 .navbar{gap:7px;padding:10px}
 .schoolname img{width:32px;height:32px}
@@ -205,12 +249,18 @@ Har bir test yoki vazifa faqat bir marta hisoblanadi.
 <a class="tile purple" href="natijalar.html"><b>🏆</b>Natijalarim</a>
 <a class="tile blue" href="#" id="calendarShortcut"><b>📅</b>Kalendar</a>
 <a class="tile green" href="#" id="scheduleShortcut"><b>📚</b>Dars jadvallari</a>
- 
 <a class="tile blue" href="qongiroq.html">
-  <b>🔔</b>
-  Qo‘ng‘iroqlar jadvali
+<b>🔔</b>
+Qo‘ng‘iroqlar jadvali
 </a>
-
+<a class="tile blue" href="oyinlar.html">
+<b>🎮</b>
+O‘yinlar va Bilimlar
+</a>
+<a class="tile blue" href="kasbTanlash.html">
+<b>👨‍🏫</b>
+Kasb Tanlash
+</a>
 </div>
 </section>
 
@@ -226,10 +276,27 @@ Har bir test yoki vazifa faqat bir marta hisoblanadi.
 <span>
 © 2026 • 10-maktab •
 <a href="privacy.html">Maxfiylik siyosati</a>
+ ·
+<button type="button" class="logout-link" id="logout">Profildan chiqish</button>
 </span>
-
-
 </footer>
+
+<!-- PROFILNI O‘CHIRISH OYNASI -->
+<div class="delete-modal" id="deleteModal">
+<div class="delete-box">
+<div class="delete-icon">⚠️</div>
+<h2>Profilni butunlay o‘chirish</h2>
+<p>
+Haqiqatan ham profilingizni butunlay o‘chirmoqchimisiz?
+Profilingiz ro‘yxatdan olib tashlanadi va ushbu qurilmadagi
+hisobingizdan chiqiladi. Bu amalni ortga qaytarib bo‘lmaydi.
+</p>
+<div class="delete-actions">
+<button class="cancel-delete" id="cancelDelete">Ortga</button>
+<button class="confirm-delete" id="confirmDelete">Baribir</button>
+</div>
+</div>
+</div>
 
 <script>
 let user;
@@ -356,6 +423,45 @@ document.getElementById("avatarFile").onchange=async e=>{
  e.target.value="";
 };
 
+// PROFILNI BUTUNLAY O‘CHIRISH
+const deleteModal=document.getElementById("deleteModal");
+
+document.getElementById("logout").onclick=()=>{
+ deleteModal.classList.add("show");
+};
+
+document.getElementById("cancelDelete").onclick=()=>{
+ deleteModal.classList.remove("show");
+};
+
+deleteModal.addEventListener("click",e=>{
+ if(e.target===deleteModal){
+  deleteModal.classList.remove("show");
+ }
+});
+
+document.getElementById("confirmDelete").onclick=()=>{
+ if(!user)return;
+
+ const currentId=profileId(user);
+ const profiles=readArray("maktabProfiles");
+
+ // Faqat aynan shu profilni ro‘yxatdan olib tashlash
+ const updatedProfiles=profiles.filter(p=>
+  profileId(p)!==currentId
+ );
+
+ localStorage.setItem(
+  "maktabProfiles",
+  JSON.stringify(updatedProfiles)
+ );
+
+ // Joriy qurilmadagi profilni o‘chirish
+ localStorage.removeItem("maktabUser");
+
+ location.replace("login.html");
+};
+
 // PANELLAR
 const overlay=document.getElementById("overlay");
 const drawer=document.getElementById("drawer");
@@ -393,7 +499,10 @@ document.getElementById("scoreClose").onclick=closeAll;
 overlay.onclick=closeAll;
 
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closeAll();
+ if(e.key==="Escape"){
+  closeAll();
+  deleteModal.classList.remove("show");
+ }
 });
 
 document.getElementById("calendarShortcut").onclick=e=>{
@@ -493,17 +602,6 @@ document.getElementById("next").onclick=()=>{
 
 renderCalendar();
 
-// CHIQISH FUNKSIYASI BOSHLANDI
-// KEYIN TUGMA BILAN BIRGA SHU QISMNI HAM O‘CHIR
-document.getElementById("logout").onclick=()=>{
- if(confirm("Profildan chiqasizmi?")){
-  localStorage.removeItem("maktabUser");
-  location.replace("login.html");
- }
-};
-// CHIQISH FUNKSIYASI TUGADI
-
-
 // SCOREBOARD
 // TO‘G‘RI +10
 // NOTO‘G‘RI +1
@@ -512,7 +610,6 @@ document.getElementById("logout").onclick=()=>{
 
 function testPoints(r){
 
- // YANGI TEST.HTML NATIJASI
  if(r.points!==undefined&&r.points!==null){
   const points=Number(r.points);
   if(Number.isFinite(points)){
@@ -520,7 +617,6 @@ function testPoints(r){
   }
  }
 
- // ESKI NATIJALARNI HAM TO‘G‘RILAB HISOBLASH
  const correct=Math.max(0,Number(r.correct??r.score)||0);
 
  let answered;
@@ -575,7 +671,6 @@ function renderScoreboard(){
   const seen=new Set();
   let points=0;
 
-  // TEST BALLARI
   results.filter(r=>
    r.profileId===id||
    r.studentId===id||
@@ -591,15 +686,12 @@ function renderScoreboard(){
 
    const work="test:"+r.testId;
 
-   // BITTA TEST IKKI MARTA HISOBLANMAYDI
    if(seen.has(work))return;
 
    seen.add(work);
-
    points+=testPoints(r);
   });
 
-  // VAZIFA BALLARI
   submissions.filter(r=>
    r.profileId===id||
    r.studentId===id||
@@ -646,12 +738,10 @@ function renderScoreboard(){
   const row=document.createElement("div");
   row.className="score-row"+(p.id===uid?" mine":"");
 
-  // O‘RIN
   const rank=document.createElement("span");
   rank.className="score-rank";
   rank.textContent=["🥇","🥈","🥉"][i]||String(i+1);
 
-  // PROFIL RASMI
   const avatar=document.createElement("span");
   avatar.className="score-avatar";
 
@@ -664,7 +754,6 @@ function renderScoreboard(){
    avatar.textContent="🎓";
   }
 
-  // ISM VA SINF
   const info=document.createElement("div");
   info.className="score-info";
 
@@ -676,7 +765,6 @@ function renderScoreboard(){
 
   info.append(strong,small);
 
-  // JAMI BALL
   const pts=document.createElement("span");
   pts.className="score-points";
   pts.textContent=p.points+" ⭐";

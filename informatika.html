@@ -1,0 +1,609 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informatika — HTML o‘rganish</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+    background:#080e1c;
+    color:#edf3ff;
+    font-family:Arial,sans-serif;
+    padding:15px;
+}
+.container{max-width:850px;margin:auto}
+header{
+    display:flex;justify-content:space-between;
+    align-items:center;flex-wrap:wrap;gap:12px;
+    margin-bottom:22px;
+}
+.logo{font-size:21px;font-weight:bold;color:#63e6be}
+.nav{display:flex;gap:7px;flex-wrap:wrap}
+button,.nav a{
+    border:0;border-radius:10px;padding:11px 14px;
+    color:white;background:#263650;
+    font-size:14px;text-decoration:none;cursor:pointer
+}
+button:hover,.nav a:hover{filter:brightness(1.2)}
+.hero{
+    background:linear-gradient(135deg,#123b43,#18264c);
+    padding:24px;border-radius:18px;
+    border:1px solid #31536b;margin-bottom:20px
+}
+.hero h1{font-size:26px;margin-bottom:10px}
+.hero p{color:#c3d2e8;line-height:1.6}
+.progress-info{
+    display:flex;justify-content:space-between;
+    color:#aebdd4;font-size:14px;margin-bottom:8px
+}
+.progress{
+    height:10px;background:#1d2940;
+    border-radius:20px;overflow:hidden;margin-bottom:20px
+}
+.progress-fill{
+    width:2%;height:100%;
+    background:#40d6a5;transition:.3s
+}
+.lesson{
+    background:#111c31;border:1px solid #2c3e5b;
+    border-radius:18px;padding:23px
+}
+.lesson-number{color:#63e6be;font-size:14px;margin-bottom:12px}
+.lesson h2{font-size:25px;margin-bottom:12px}
+.description{color:#c1cde0;line-height:1.7;margin-bottom:18px}
+.example{
+    background:#080f1d;border:1px solid #293c58;
+    border-radius:12px;padding:15px;margin-bottom:20px
+}
+.example-title{font-size:13px;color:#63e6be;margin-bottom:10px}
+.example code{
+    color:#f9d58a;white-space:pre-wrap;
+    overflow-wrap:anywhere;line-height:1.8
+}
+.fields{display:grid;gap:15px}
+.field label{display:block;margin-bottom:8px;font-size:14px}
+.field input{
+    width:100%;padding:14px;
+    background:#091326;color:white;
+    border:1px solid #354866;border-radius:10px;
+    font-size:15px;outline:none
+}
+.field input:focus{border-color:#63e6be}
+.field input.correct{border-color:#35d69c;background:#102d2a}
+.field input.wrong{border-color:#ff6b75}
+.hint{font-size:12px;color:#8799b5;margin-top:7px}
+.actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.check-btn{background:#168d70;flex:1;font-weight:bold}
+.next-btn{background:#2878d0;flex:1;font-weight:bold;display:none}
+.feedback{
+    display:none;margin-top:15px;padding:13px;
+    border-radius:10px;line-height:1.5
+}
+.feedback.success{display:block;background:#10352c;color:#8bf0c8}
+.feedback.error{display:block;background:#391d2b;color:#ffadb2}
+.finish{
+    display:none;text-align:center;
+    padding:30px;background:#111c31;
+    border:1px solid #2c3e5b;border-radius:18px
+}
+.finish h2{color:#63e6be;font-size:29px;margin-bottom:15px}
+.finish p{line-height:1.7;color:#c1cde0;margin-bottom:20px}
+.finish button{background:#168d70;margin:5px}
+@media(max-width:500px){
+    body{padding:11px}
+    .hero,.lesson{padding:18px}
+    .hero h1{font-size:23px}
+    .lesson h2{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <div class="logo">&lt;/&gt; HTML AKADEMIYA</div>
+    <div class="nav">
+        <a href="index.html">Asosiy</a>
+        <a href="oyinlar.html">O‘yinlar</a>
+        <button onclick="exitGame()">Chiqish</button>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>HTML dasturlashni o‘rgan!</h1>
+    <p>
+        50 ta ketma-ket dars orqali HTML tilini noldan o‘rgan.
+        Har bir darsda teglarni yozib mashq qil.
+        Ichki matnni esa o‘zing xohlagancha yozishing mumkin!
+    </p>
+</section>
+
+<div class="progress-info">
+    <span id="lessonCount">1 / 50-dars</span>
+    <span id="percent">2%</span>
+</div>
+<div class="progress">
+    <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<section class="lesson" id="lessonCard">
+    <div class="lesson-number" id="lessonNumber"></div>
+    <h2 id="lessonTitle"></h2>
+    <p class="description" id="lessonDescription"></p>
+
+    <div class="example">
+        <div class="example-title">NAMUNA</div>
+        <code id="lessonExample"></code>
+    </div>
+
+    <div class="fields">
+        <div class="field">
+            <label>1. Ochilish tegini yoz</label>
+            <input id="opening" placeholder="Masalan: <h1>">
+        </div>
+
+        <div class="field">
+            <label>2. Ichidagi matnni yoz (xohlagan matning)</label>
+            <input id="inside" placeholder="Masalan: Salom, mening ismim Ali">
+            <div class="hint">Bu joyga o‘zing istagan oddiy matnni yozishing mumkin.</div>
+        </div>
+
+        <div class="field">
+            <label>3. Yopilish tegini yoz</label>
+            <input id="closing" placeholder="Masalan: </h1>">
+        </div>
+    </div>
+
+    <div class="actions">
+        <button class="check-btn" onclick="checkAnswer()">Tekshirish</button>
+        <button class="next-btn" id="nextBtn" onclick="nextLesson()">Keyingi dars →</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+</section>
+
+<section class="finish" id="finish">
+    <h2>🎉 Tabriklaymiz!</h2>
+    <p>Sen 50 ta HTML darsini tugatding! HTML teglarini yozish bo‘yicha boshlang‘ich bilimlarni o‘rganding.</p>
+    <button onclick="restartGame()">Qayta boshlash</button>
+    <button onclick="location.href='oyinlar.html'">O‘yinlarga qaytish</button>
+    <button onclick="location.href='index.html'">Asosiy sahifa</button>
+</section>
+
+</div>
+
+<script>
+const lessons = [
+{
+title:"HTML hujjati",
+description:"HTML sahifasining eng asosiy tegi. Butun HTML hujjati shu teg ichida joylashadi.",
+example:"<html> ... </html>",
+open:"<html>",close:"</html>"
+},
+{
+title:"Head tegi",
+description:"Head qismida sahifa haqidagi brauzer uchun kerakli ma'lumotlar joylashadi.",
+example:"<head> ... </head>",
+open:"<head>",close:"</head>"
+},
+{
+title:"Title tegi",
+description:"Title brauzer oynasidagi sahifa nomini belgilaydi.",
+example:"<title>Mening saytim</title>",
+open:"<title>",close:"</title>"
+},
+{
+title:"Body tegi",
+description:"Body ichida foydalanuvchiga ko‘rinadigan sahifaning asosiy mazmuni joylashadi.",
+example:"<body>Salom dunyo!</body>",
+open:"<body>",close:"</body>"
+},
+{
+title:"H1 — asosiy sarlavha",
+description:"H1 sahifadagi eng katta va asosiy sarlavha uchun ishlatiladi.",
+example:"<h1>Salom!</h1>",
+open:"<h1>",close:"</h1>"
+},
+{
+title:"H2 — ikkinchi darajali sarlavha",
+description:"H2 bo‘lim sarlavhalarini yozish uchun ishlatiladi.",
+example:"<h2>Biz haqimizda</h2>",
+open:"<h2>",close:"</h2>"
+},
+{
+title:"H3 — uchinchi darajali sarlavha",
+description:"H3 kichikroq bo‘lim sarlavhasini yaratadi.",
+example:"<h3>Yangiliklar</h3>",
+open:"<h3>",close:"</h3>"
+},
+{
+title:"H4 — to‘rtinchi darajali sarlavha",
+description:"H4 to‘rtinchi darajadagi sarlavha hisoblanadi.",
+example:"<h4>Bo‘lim</h4>",
+open:"<h4>",close:"</h4>"
+},
+{
+title:"H5 — beshinchi darajali sarlavha",
+description:"H5 beshinchi darajadagi sarlavha uchun ishlatiladi.",
+example:"<h5>Qo‘shimcha ma'lumot</h5>",
+open:"<h5>",close:"</h5>"
+},
+{
+title:"H6 — oltinchi darajali sarlavha",
+description:"H6 HTMLdagi eng kichik darajadagi sarlavha hisoblanadi.",
+example:"<h6>Izoh</h6>",
+open:"<h6>",close:"</h6>"
+},
+{
+title:"P — paragraf",
+description:"P oddiy matn va paragraf yozish uchun ishlatiladi.",
+example:"<p>Men HTML o‘rganyapman.</p>",
+open:"<p>",close:"</p>"
+},
+{
+title:"Strong — muhim matn",
+description:"Strong muhim matnni belgilaydi. Odatda qalin ko‘rinadi.",
+example:"<strong>Muhim xabar</strong>",
+open:"<strong>",close:"</strong>"
+},
+{
+title:"B — qalin yozuv",
+description:"B matnni qalin ko‘rinishda chiqaradi.",
+example:"<b>Qalin yozuv</b>",
+open:"<b>",close:"</b>"
+},
+{
+title:"I — qiya yozuv",
+description:"I matnni qiya ko‘rinishda chiqaradi.",
+example:"<i>Qiya yozuv</i>",
+open:"<i>",close:"</i>"
+},
+{
+title:"Em — urg‘u berish",
+description:"Em matnga urg‘u beradi va odatda qiya ko‘rinadi.",
+example:"<em>Diqqat!</em>",
+open:"<em>",close:"</em>"
+},
+{
+title:"U — tagiga chizish",
+description:"U matnning tagiga chiziq chizadi.",
+example:"<u>Ajratilgan matn</u>",
+open:"<u>",close:"</u>"
+},
+{
+title:"S — ustidan chizish",
+description:"S matn ustidan chiziq chiqaradi.",
+example:"<s>Eski narx</s>",
+open:"<s>",close:"</s>"
+},
+{
+title:"Mark — belgilash",
+description:"Mark matnni rangli fon bilan ajratib ko‘rsatadi.",
+example:"<mark>Esda saqlang</mark>",
+open:"<mark>",close:"</mark>"
+},
+{
+title:"Small — kichik matn",
+description:"Small matnni kichikroq ko‘rinishda chiqaradi.",
+example:"<small>Qo‘shimcha izoh</small>",
+open:"<small>",close:"</small>"
+},
+{
+title:"Sub — pastki indeks",
+description:"Sub matnni pastki indeksda ko‘rsatadi. Masalan, H₂O yozishda.",
+example:"H<sub>2</sub>O",
+open:"<sub>",close:"</sub>"
+},
+{
+title:"Sup — yuqori indeks",
+description:"Sup matnni yuqori indeksda ko‘rsatadi. Masalan, x² yozishda.",
+example:"x<sup>2</sup>",
+open:"<sup>",close:"</sup>"
+},
+{
+title:"Br — yangi qator",
+description:"Br matnni yangi qatorga tushiradi. Bu tegning yopilish tegi yo‘q.",
+example:"Salom<br>Dunyo",
+open:"<br>",close:"",empty:true
+},
+{
+title:"Hr — gorizontal chiziq",
+description:"Hr sahifada gorizontal chiziq chiqaradi. Yopilish tegi talab qilinmaydi.",
+example:"<hr>",
+open:"<hr>",close:"",empty:true
+},
+{
+title:"Div — blok",
+description:"Div bir nechta elementlarni bitta blokka birlashtirish uchun ishlatiladi.",
+example:"<div>Bu blok</div>",
+open:"<div>",close:"</div>"
+},
+{
+title:"Span — matn qismi",
+description:"Span matnning kichik qismini ajratish uchun ishlatiladi.",
+example:"<span>Ajratilgan matn</span>",
+open:"<span>",close:"</span>"
+},
+{
+title:"A — havola",
+description:"A boshqa sahifa yoki saytga havola yaratadi.",
+example:"<a>Google</a>",
+open:"<a>",close:"</a>"
+},
+{
+title:"Img — rasm",
+description:"Img sahifaga rasm joylaydi. Bu mustaqil teg, yopilish tegi yo‘q.",
+example:"<img src='rasm.jpg'>",
+open:"<img src='rasm.jpg'>",close:"",empty:true
+},
+{
+title:"Ul — tartibsiz ro‘yxat",
+description:"Ul nuqtali ro‘yxat yaratadi.",
+example:"<ul> ... </ul>",
+open:"<ul>",close:"</ul>"
+},
+{
+title:"Ol — tartibli ro‘yxat",
+description:"Ol raqamlangan ro‘yxat yaratadi.",
+example:"<ol> ... </ol>",
+open:"<ol>",close:"</ol>"
+},
+{
+title:"Li — ro‘yxat bandi",
+description:"Li ro‘yxat ichidagi bitta bandni bildiradi.",
+example:"<li>Olma</li>",
+open:"<li>",close:"</li>"
+},
+{
+title:"Dl — tavsif ro‘yxati",
+description:"Dl atama va uning izohidan tashkil topgan ro‘yxatni o‘rab turadi.",
+example:"<dl> ... </dl>",
+open:"<dl>",close:"</dl>"
+},
+{
+title:"Dt — atama",
+description:"Dt tavsif ro‘yxatidagi atama nomini bildiradi.",
+example:"<dt>HTML</dt>",
+open:"<dt>",close:"</dt>"
+},
+{
+title:"Dd — atama izohi",
+description:"Dd atama haqida tushuntirish yoki izoh yozish uchun ishlatiladi.",
+example:"<dd>Veb sahifa tili</dd>",
+open:"<dd>",close:"</dd>"
+},
+{
+title:"Table — jadval",
+description:"Table HTMLda jadval yaratish uchun ishlatiladi.",
+example:"<table> ... </table>",
+open:"<table>",close:"</table>"
+},
+{
+title:"Tr — jadval qatori",
+description:"Tr jadvalning bitta qatorini yaratadi.",
+example:"<tr> ... </tr>",
+open:"<tr>",close:"</tr>"
+},
+{
+title:"Td — jadval katagi",
+description:"Td jadvaldagi oddiy ma'lumot katagini yaratadi.",
+example:"<td>Ali</td>",
+open:"<td>",close:"</td>"
+},
+{
+title:"Th — jadval sarlavhasi",
+description:"Th jadvaldagi sarlavha katagini yaratadi.",
+example:"<th>Ism</th>",
+open:"<th>",close:"</th>"
+},
+{
+title:"Caption — jadval nomi",
+description:"Caption jadvalga nom yoki sarlavha beradi.",
+example:"<caption>O‘quvchilar</caption>",
+open:"<caption>",close:"</caption>"
+},
+{
+title:"Thead — jadval boshi",
+description:"Thead jadvalning sarlavha qatorlarini o‘z ichiga oladi.",
+example:"<thead> ... </thead>",
+open:"<thead>",close:"</thead>"
+},
+{
+title:"Tbody — jadval tanasi",
+description:"Tbody jadvalning asosiy ma'lumotlari joylashadigan qismidir.",
+example:"<tbody> ... </tbody>",
+open:"<tbody>",close:"</tbody>"
+},
+{
+title:"Tfoot — jadval yakuni",
+description:"Tfoot jadvalning yakuniy qatorlari uchun ishlatiladi.",
+example:"<tfoot> ... </tfoot>",
+open:"<tfoot>",close:"</tfoot>"
+},
+{
+title:"Form — forma",
+description:"Form foydalanuvchidan ma'lumot olish uchun forma yaratadi.",
+example:"<form> ... </form>",
+open:"<form>",close:"</form>"
+},
+{
+title:"Label — maydon nomi",
+description:"Label forma maydoniga tushuntiruvchi nom beradi.",
+example:"<label>Ismingiz</label>",
+open:"<label>",close:"</label>"
+},
+{
+title:"Input — kiritish maydoni",
+description:"Input foydalanuvchidan ma'lumot kiritishni qabul qiladi. Yopilish tegi yo‘q.",
+example:"<input type='text'>",
+open:"<input type='text'>",close:"",empty:true
+},
+{
+title:"Button — tugma",
+description:"Button bosiladigan tugma yaratadi.",
+example:"<button>Yuborish</button>",
+open:"<button>",close:"</button>"
+},
+{
+title:"Textarea — katta matn maydoni",
+description:"Textarea bir necha qatorli matn kiritish maydonini yaratadi.",
+example:"<textarea>Izoh</textarea>",
+open:"<textarea>",close:"</textarea>"
+},
+{
+title:"Select — tanlash ro‘yxati",
+description:"Select bir nechta variantdan birini tanlash ro‘yxatini yaratadi.",
+example:"<select> ... </select>",
+open:"<select>",close:"</select>"
+},
+{
+title:"Option — tanlov varianti",
+description:"Option select ichidagi bitta tanlov variantini bildiradi.",
+example:"<option>Matematika</option>",
+open:"<option>",close:"</option>"
+},
+{
+title:"Fieldset — forma guruhi",
+description:"Fieldset formadagi tegishli maydonlarni guruhlaydi.",
+example:"<fieldset> ... </fieldset>",
+open:"<fieldset>",close:"</fieldset>"
+},
+{
+title:"Legend — guruh sarlavhasi",
+description:"Legend fieldset guruhiga sarlavha beradi.",
+example:"<legend>Shaxsiy ma'lumot</legend>",
+open:"<legend>",close:"</legend>"
+},
+{
+title:"Audio — audio",
+description:"Audio sahifaga audio fayl joylash uchun ishlatiladi.",
+example:"<audio>Audio qo‘llab-quvvatlanmaydi</audio>",
+open:"<audio>",close:"</audio>"
+},
+{
+title:"Video — video",
+description:"Video sahifaga video fayl joylash uchun ishlatiladi.",
+example:"<video>Video qo‘llab-quvvatlanmaydi</video>",
+open:"<video>",close:"</video>"
+}
+];
+
+let currentLesson=0;
+
+function showLesson(){
+    const lesson=lessons[currentLesson];
+
+    document.getElementById("lessonNumber").textContent=
+        (currentLesson+1)+"-DARS";
+
+    document.getElementById("lessonTitle").textContent=lesson.title;
+    document.getElementById("lessonDescription").textContent=lesson.description;
+    document.getElementById("lessonExample").textContent=lesson.example;
+
+    const percent=Math.round((currentLesson+1)/lessons.length*100);
+    document.getElementById("lessonCount").textContent=
+        (currentLesson+1)+" / "+lessons.length+"-dars";
+    document.getElementById("percent").textContent=percent+"%";
+    document.getElementById("progressFill").style.width=percent+"%";
+
+    ["opening","inside","closing"].forEach(id=>{
+        const el=document.getElementById(id);
+        el.value="";
+        el.disabled=false;
+        el.classList.remove("correct","wrong");
+    });
+
+    if(lesson.empty){
+        document.getElementById("inside").placeholder="Bu darsda bo‘sh qoldiring";
+        document.getElementById("closing").placeholder="Bu darsda bo‘sh qoldiring";
+    }else{
+        document.getElementById("inside").placeholder="Xohlagan matningni yoz";
+        document.getElementById("closing").placeholder="Masalan: </h1>";
+    }
+
+    document.getElementById("nextBtn").style.display="none";
+    document.querySelector(".check-btn").style.display="block";
+
+    const feedback=document.getElementById("feedback");
+    feedback.className="feedback";
+    feedback.textContent="";
+}
+
+function checkAnswer(){
+    const lesson=lessons[currentLesson];
+
+    const opening=document.getElementById("opening");
+    const inside=document.getElementById("inside");
+    const closing=document.getElementById("closing");
+    const feedback=document.getElementById("feedback");
+
+    const openCorrect=opening.value.trim()===lesson.open;
+    const closeCorrect=closing.value.trim()===lesson.close;
+
+    // Oddiy teglar uchun foydalanuvchi xohlagan matn yozishi mumkin.
+    // Mustaqil teglar uchun ichki matn va yopilish tegi bo‘sh bo‘ladi.
+    const insideCorrect=lesson.empty
+        ? inside.value.trim()===""
+        : inside.value.trim().length>0;
+
+    opening.classList.toggle("correct",openCorrect);
+    opening.classList.toggle("wrong",!openCorrect);
+
+    inside.classList.toggle("correct",insideCorrect);
+    inside.classList.toggle("wrong",!insideCorrect);
+
+    closing.classList.toggle("correct",closeCorrect);
+    closing.classList.toggle("wrong",!closeCorrect);
+
+    if(openCorrect && insideCorrect && closeCorrect){
+        feedback.className="feedback success";
+        feedback.textContent="Barakalla! Javoblaring to‘g‘ri. Keyingi darsga o‘tishing mumkin.";
+
+        document.getElementById("nextBtn").style.display="block";
+        document.querySelector(".check-btn").style.display="none";
+
+        opening.disabled=true;
+        inside.disabled=true;
+        closing.disabled=true;
+    }else{
+        feedback.className="feedback error";
+        feedback.textContent=
+            "Xato bor! Ochilish va yopilish teglarini tekshir. Ichki matnni esa o‘zing tanlashing mumkin.";
+    }
+}
+
+function nextLesson(){
+    if(currentLesson<lessons.length-1){
+        currentLesson++;
+        showLesson();
+    }else{
+        document.getElementById("lessonCard").style.display="none";
+        document.querySelector(".progress-info").style.display="none";
+        document.querySelector(".progress").style.display="none";
+        document.getElementById("finish").style.display="block";
+    }
+}
+
+function restartGame(){
+    currentLesson=0;
+    document.getElementById("lessonCard").style.display="block";
+    document.querySelector(".progress-info").style.display="flex";
+    document.querySelector(".progress").style.display="block";
+    document.getElementById("finish").style.display="none";
+    showLesson();
+}
+
+function exitGame(){
+    if(confirm("Darsdan chiqmoqchimisiz?")){
+        location.href="oyinlar.html";
+    }
+}
+
+showLesson();
+</script>
+</body>
+</html>

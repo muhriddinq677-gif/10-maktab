@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ona tili o‘yini | 10-maktab</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Georgia,"Times New Roman",serif;
+ background:#f4f8f1;color:#263b2c;min-height:100vh
+}
+header{
+ background:linear-gradient(135deg,#164e35,#32875b);
+ color:white;padding:27px 15px;text-align:center;
+ border-bottom:5px solid #b8d6a7
+}
+header h1{font-size:29px;margin:10px}
+header p{opacity:.9;font-family:Arial}
+.container{max-width:760px;margin:23px auto;padding:0 14px}
+.card{
+ background:white;padding:23px;border-radius:8px;
+ box-shadow:0 5px 20px #173c2412;
+ border:1px solid #e0eadc;margin-bottom:18px
+}
+h2{margin-bottom:12px;color:#20583a}
+p{line-height:1.6}
+button{
+ border:0;border-radius:7px;padding:14px 17px;
+ font-size:15px;font-weight:bold;cursor:pointer
+}
+.primary{background:#26734b;color:white;width:100%;margin-top:12px}
+.primary:hover{background:#195b38}
+.secondary{background:#e5f0e1;color:#245d3d;width:100%;margin-top:10px}
+.exit{background:#ffe9e4;color:#a53b2d;padding:10px 13px}
+.nav{
+ display:flex;gap:10px;margin-bottom:17px
+}
+.nav a{flex:1;text-decoration:none}
+.nav button{width:100%;margin:0}
+.section{
+ background:#f2f7ee;border:1px solid #d5e6ce;
+ border-left:5px solid #368358;
+ padding:19px;border-radius:7px;margin:13px 0
+}
+.section h3{color:#286344;margin-bottom:8px}
+.section button{margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}
+.stat{background:#edf5e9;padding:13px 5px;border-radius:7px;text-align:center}
+.stat strong{display:block;font-size:23px;color:#26734b}
+.stat span{font-size:12px;color:#647568}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{
+ display:inline-block;background:#e7f2e2;color:#276344;
+ padding:8px 12px;border-radius:5px;font-size:12px;font-weight:bold
+}
+.progress{height:9px;background:#e7eee3;border-radius:20px;overflow:hidden;margin:14px 0}
+.progress div{height:100%;width:0;background:#39885a;transition:.3s}
+.question{font-size:21px;line-height:1.5;font-weight:bold;margin:22px 0;color:#263b2c}
+.option{
+ display:block;width:100%;text-align:left;
+ background:#f4f8f1;color:#263b2c;margin:9px 0;
+ border:2px solid #e1eadc
+}
+.option:hover{border-color:#65a87b}
+.option:disabled{opacity:1}
+.option.correct{background:#dcf4df;border-color:#319653}
+.option.wrong{background:#ffe3df;border-color:#d85d4c}
+.answer{
+ width:100%;padding:15px;border:2px solid #dce8d8;
+ border-radius:7px;font-size:18px;outline:none;margin:12px 0
+}
+.answer:focus{border-color:#39885a}
+.feedback{padding:13px;border-radius:7px;margin:13px 0;display:none;line-height:1.5}
+.feedback.good{display:block;background:#e1f5e5;color:#1c6835}
+.feedback.bad{display:block;background:#ffebe8;color:#a33c30}
+.hidden{display:none!important}
+.result{text-align:center}
+.big{font-size:48px;font-weight:bold;color:#26734b;margin:15px}
+footer{text-align:center;padding:25px;color:#829184;font:13px Arial}
+@media(max-width:450px){
+ .card{padding:17px}
+ .question{font-size:19px}
+ header h1{font-size:25px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div style="font-size:37px">📚</div>
+<h1>Ona tili o‘yini</h1>
+<p>10-maktab | Ona tilimiz — milliy boyligimiz!</p>
+</header>
+
+<main class="container">
+
+<div class="nav">
+<a href="index.html"><button class="secondary">🏠 Asosiy</button></a>
+<a href="oyinlar.html"><button class="secondary">🎮 O‘yinlar</button></a>
+</div>
+
+<div class="stats">
+<div class="stat"><strong id="score">0</strong><span>Ball</span></div>
+<div class="stat"><strong id="right">0</strong><span>To‘g‘ri</span></div>
+<div class="stat"><strong id="wrong">0</strong><span>Xato</span></div>
+</div>
+
+<!-- BO'LIMLAR -->
+<div class="card" id="menu">
+<h2>Ona tili bilimlarini sinash</h2>
+<p>Quyidagi ikki bo‘limdan birini tanlang. Har bir bo‘limda 50 tadan savol mavjud.</p>
+
+<div class="section">
+<h3>📝 1-bo‘lim: Test savollari</h3>
+<p>50 ta test. Har bir savolda 4 ta javob varianti bor.</p>
+<button class="primary" onclick="startGame('test')">Testni boshlash →</button>
+</div>
+
+<div class="section">
+<h3>✍️ 2-bo‘lim: Yozma savollar</h3>
+<p>50 ta savol. Javobni o‘zingiz yozasiz.</p>
+<button class="primary" onclick="startGame('written')">Savollarni boshlash →</button>
+</div>
+</div>
+
+<!-- SAVOLLAR -->
+<div class="card hidden" id="game">
+<div class="topline">
+<span class="tag" id="typeTag">TEST</span>
+<button class="exit" onclick="exitGame()">✕ Chiqish</button>
+</div>
+
+<div style="display:flex;justify-content:space-between;margin-top:15px">
+<strong id="counter">1 / 50</strong>
+<strong id="percent">0%</strong>
+</div>
+<div class="progress"><div id="progressBar"></div></div>
+
+<div class="question" id="question"></div>
+<div id="options"></div>
+
+<div id="answerArea" class="hidden">
+<input class="answer" id="answerInput" type="text" placeholder="Javobingizni yozing...">
+<button class="primary" onclick="checkWritten()">Javobni tekshirish</button>
+</div>
+
+<div class="feedback" id="feedback"></div>
+<button class="primary hidden" id="nextBtn" onclick="nextQuestion()">Keyingi savol →</button>
+</div>
+
+<!-- NATIJA -->
+<div class="card hidden result" id="result">
+<h2>🎉 Bo‘lim yakunlandi!</h2>
+<div class="big" id="finalScore">0</div>
+<p>Yig‘ilgan ball</p>
+<div class="stats">
+<div class="stat"><strong id="finalRight">0</strong><span>To‘g‘ri</span></div>
+<div class="stat"><strong id="finalWrong">0</strong><span>Xato</span></div>
+<div class="stat"><strong>50</strong><span>Savol</span></div>
+</div>
+<button class="primary" onclick="restartGame()">🔄 Qayta boshlash</button>
+<button class="secondary" onclick="backMenu()">Bo‘limlarga qaytish</button>
+</div>
+
+</main>
+<footer>© 10-maktab | Ona tili o‘yini</footer>
+
+<script>
+const tests = [
+["O‘zbek tilida nechta unli tovush bor?",["5 ta","6 ta","7 ta","8 ta"],1],
+["Qaysi qatorda faqat unli harflar berilgan?",["a, e, i, o, u, o‘","b, d, g, k","a, b, c, d","m, n, r, s"],0],
+["Ot so‘z turkumi nimani bildiradi?",["Harakatni","Belgini","Shaxs, narsa va joy nomini","Miqdorni"],2],
+["Fe’l nimani bildiradi?",["Harakat va holatni","Belgini","Narsani","Miqdorni"],0],
+["Sifat qanday so‘roqlarga javob bo‘ladi?",["Kim? Nima?","Qanday? Qanaqa?","Necha?","Qachon?"],1],
+["Son so‘z turkumi nimani bildiradi?",["Harakatni","Miqdor va tartibni","Belgini","Joyni"],1],
+["Olmosh qaysi so‘z turkumi o‘rnida qo‘llanadi?",["Faqat fe’l","Mustaqil so‘z turkumlari","Faqat ravish","Faqat bog‘lovchi"],1],
+["Ravish nimani bildiradi?",["Harakatning belgisini","Narsa nomini","Shaxsni","Miqdorni"],0],
+["Qaysi biri atoqli ot?",["shahar","daryo","Toshkent","kitob"],2],
+["Qaysi so‘z turdosh ot?",["Amudaryo","Samarqand","Dilshod","maktab"],3],
+["Gapning bosh bo‘laklari qaysilar?",["Aniqlovchi va to‘ldiruvchi","Ega va kesim","Hol va aniqlovchi","Undalma va kirish so‘z"],1],
+["Ega qaysi so‘roqlarga javob bo‘ladi?",["Kim? Nima?","Qanday?","Qachon?","Qayerda?"],0],
+["Kesim gapda nimani bildiradi?",["Faqat shaxsni","Ega haqidagi xabarni","Faqat joyni","Narsaning rangini"],1],
+["Darak gap oxiriga qaysi tinish belgisi qo‘yiladi?",["So‘roq belgisi","Undov belgisi","Nuqta","Vergul"],2],
+["So‘roq gap oxiriga nima qo‘yiladi?",["Nuqta","So‘roq belgisi","Ikki nuqta","Tire"],1],
+["Undov gap qanday ohangda aytiladi?",["His-hayajon bilan","Faqat sekin","Savol ohangida","Bir xil ohangda"],0],
+["Sinonim so‘zlar qanday so‘zlar?",["Qarama-qarshi ma’noli","Ma’nodosh","Shakldosh","Bir xil yoziladigan"],1],
+["Antonim so‘zlar qanday so‘zlar?",["Ma’nodosh","Qarama-qarshi ma’noli","Bir xil talaffuzli","Qisqartma"],1],
+["Omonim so‘zlar qanday so‘zlar?",["Shakli bir xil, ma’nolari har xil","Ma’nodosh","Qarama-qarshi","Faqat ko‘plikdagi"],0],
+["Qaysi juftlik sinonim?",["katta – kichik","chiroyli – go‘zal","oq – qora","uzoq – yaqin"],1],
+["Qaysi juftlik antonim?",["tez – ildam","go‘zal – chiroyli","baland – past","yuz – bet"],2],
+["Qaysi so‘z yasama so‘z?",["gul","ishchi","suv","non"],1],
+["So‘z yasovchi qo‘shimchani toping.",["-lar","-ni","-chi","-dan"],2],
+["Ko‘plik qo‘shimchasi qaysi?",["-lar","-chi","-li","-siz"],0],
+["Kelishiklar soni nechta?",["4 ta","5 ta","6 ta","7 ta"],2],
+["Qaratqich kelishigi qo‘shimchasi?",["-ni","-ga","-ning","-dan"],2],
+["Tushum kelishigi qo‘shimchasi?",["-ni","-ning","-da","-dan"],0],
+["Jo‘nalish kelishigi qo‘shimchasi?",["-dan","-ga","-ning","-ni"],1],
+["O‘rin-payt kelishigi qo‘shimchasi?",["-da","-dan","-ga","-ning"],0],
+["Chiqish kelishigi qo‘shimchasi?",["-ni","-ga","-dan","-da"],2],
+["Qaysi so‘z qo‘shma so‘z?",["gulzor","belbog‘","ishchi","kitoblar"],1],
+["Qaysi biri juft so‘z?",["ota-ona","oshxona","gulzor","ishchi"],0],
+["Qaysi biri takroriy so‘z?",["katta-kichik","tez-tez","ota-ona","belbog‘"],1],
+["Qaysi qatorda imloviy xato yo‘q?",["ma’sul","mas’ul","ma'sul","masul"],1],
+["Qaysi so‘z to‘g‘ri yozilgan?",["hoxish","xohish","hohish","xoxish"],1],
+["Qaysi so‘z to‘g‘ri yozilgan?",["muomila","muomala","muomalla","muomila"],1],
+["Qaysi so‘z to‘g‘ri yozilgan?",["tafakkur","tafakur","tafakkur","tafakur"],0],
+["Alifboda harflar nimani ifodalaydi?",["Tovushlarni","Gaplarni","Matnlarni","Bo‘g‘inlarni"],0],
+["Bo‘g‘in nimaga asoslanadi?",["Undoshga","Unli tovushga","Tinish belgisiga","Urg‘uga"],1],
+["Urg‘u nima?",["So‘zdagi bir bo‘g‘inning kuchli aytilishi","Gap oxiridagi belgi","Tovush turi","So‘z yasash"],0],
+["Qaysi biri undosh tovush?",["a","o","m","e"],2],
+["Qaysi qatorda jarangli undoshlar berilgan?",["b, d, g","p, t, k","s, f, x","sh, ch, h"],0],
+["Qaysi so‘zda tutuq belgisi bor?",["ma’no","maktab","olma","daraxt"],0],
+["Qaysi gapda undalma bor?",["Aziz do‘stim, bu yoqqa kel!","Men kitob o‘qidim.","Bugun havo yaxshi.","U maktabga bordi."],0],
+["Qaysi biri bog‘lovchi?",["va","tez","kitob","chiroyli"],0],
+["Qaysi biri ko‘makchi?",["bilan","ammo","yoki","lekin"],0],
+["Qaysi biri yuklama?",["-mi","va","uchun","bilan"],0],
+["Qaysi gap qo‘shma gap?",["Quyosh chiqdi va havo isidi.","Men keldim.","U kitob o‘qidi.","Bolalar kuldi."],0],
+["Matnning asosiy mazmuni nima?",["Matndagi bosh fikr","Faqat sarlavha","Faqat birinchi gap","Tinish belgilar"],0],
+["Nutqning asosiy shakllari qaysilar?",["Og‘zaki va yozma","Faqat yozma","Faqat og‘zaki","Rasmiy va norasmiy"],0]
+];
+
+const examples = [
+["O‘zbek tilida nechta unli tovush bor?","6"],
+["Ot so‘z turkumiga 3 ta misol yozing.","kitob, maktab, daraxt"],
+["Fe’lga 3 ta misol yozing.","yurmoq, o‘qimoq, yozmoq"],
+["Sifatga 3 ta misol yozing.","chiroyli, katta, aqlli"],
+["Sinonim so‘zga bitta misol yozing.","chiroyli-go‘zal"],
+["Antonim so‘zga bitta misol yozing.","oq-qora"],
+["Kelishiklar soni nechta?","6"],
+["Ko‘plik qo‘shimchasini yozing.","-lar"],
+["Tushum kelishigi qo‘shimchasini yozing.","-ni"],
+["Qaratqich kelishigi qo‘shimchasini yozing.","-ning"],
+["Jo‘nalish kelishigi qo‘shimchasini yozing.","-ga"],
+["O‘rin-payt kelishigi qo‘shimchasini yozing.","-da"],
+["Chiqish kelishigi qo‘shimchasini yozing.","-dan"],
+["Gapning bosh bo‘laklarini yozing.","ega va kesim"],
+["Darak gap oxiriga qanday belgi qo‘yiladi?","nuqta"],
+["So‘roq gap oxiriga qanday belgi qo‘yiladi?","so‘roq belgisi"],
+["Undov gap oxiriga qanday belgi qo‘yiladi?","undov belgisi"],
+["O‘zbek tilida nechta asosiy so‘z turkumi bor?","6"],
+["Olmoshga 3 ta misol yozing.","men, sen, u"],
+["Ravishga 3 ta misol yozing.","tez, sekin, bugun"],
+["Atoqli otga 2 ta misol yozing.","Toshkent, Samarqand"],
+["Turdosh otga 2 ta misol yozing.","kitob, daftar"],
+["So‘z yasovchi qo‘shimchaga misol yozing.","-chi"],
+["Qo‘shma so‘zga misol yozing.","belbog‘"],
+["Juft so‘zga misol yozing.","ota-ona"],
+["Takroriy so‘zga misol yozing.","tez-tez"],
+["Omonim so‘zga misol yozing.","ot"],
+["Undalma qatnashgan gapga misol yozing.","Aziz do‘stim, kel!"],
+["Bog‘lovchiga 2 ta misol yozing.","va, ammo"],
+["Ko‘makchiga 2 ta misol yozing.","bilan, uchun"],
+["Yuklamaga misol yozing.","-mi"],
+["Alifboda nechta harf bor?","29"],
+["Bo‘g‘in nimaga asoslanadi?","unli tovushga"],
+["Urg‘u nima?","bir bo‘g‘inning kuchli aytilishi"],
+["Unli tovushlar sonini yozing.","6"],
+["Jarangli undoshga 3 ta misol yozing.","b, d, g"],
+["Jarangsiz undoshga 3 ta misol yozing.","p, t, k"],
+["Tutuq belgisi qatnashgan so‘z yozing.","ma’no"],
+["Sifatning so‘roqlarini yozing.","qanday, qanaqa"],
+["Sonning so‘roqlarini yozing.","necha, nechta, qancha"],
+["Eganing so‘roqlarini yozing.","kim, nima"],
+["Kesimning so‘roqlariga misol yozing.","nima qildi"],
+["Sinonim so‘z nima?","ma’nodosh so‘zlar"],
+["Antonim so‘z nima?","qarama-qarshi ma’noli so‘zlar"],
+["Omonim so‘z nima?","shakli bir xil ma’nosi har xil so‘zlar"],
+["Nutqning ikki shaklini yozing.","og‘zaki va yozma"],
+["Gap nima?","tugallangan fikrni bildiruvchi birlik"],
+["Matn nima?","mazmunan bog‘langan gaplar"],
+["Fe’lning so‘roqlarini yozing.","nima qildi, nima qiladi"],
+["Otning so‘roqlarini yozing.","kim, nima, qayer"]
+];
+
+let mode="test",current=0,score=0,right=0,wrong=0;
+let questions=[],answered=false,selected=-1;
+
+function shuffle(arr){
+ let a=[...arr];
+ for(let i=a.length-1;i>0;i--){
+  let j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+
+function startGame(type){
+ mode=type;current=0;score=0;right=0;wrong=0;
+ questions=shuffle(type==="test"?tests:examples);
+ document.getElementById("menu").classList.add("hidden");
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+ updateStats();showQuestion();
+}
+
+function showQuestion(){
+ answered=false;selected=-1;
+ let q=questions[current],isTest=mode==="test";
+ document.getElementById("counter").textContent=(current+1)+" / 50";
+ document.getElementById("percent").textContent=Math.round(current/50*100)+"%";
+ document.getElementById("progressBar").style.width=(current/50*100)+"%";
+ document.getElementById("typeTag").textContent=isTest?"TEST SAVOLI":"YOZMA SAVOL";
+ document.getElementById("question").textContent=(current+1)+". "+q[0];
+ document.getElementById("feedback").className="feedback";
+ document.getElementById("feedback").textContent="";
+ document.getElementById("nextBtn").classList.add("hidden");
+ document.getElementById("options").innerHTML="";
+ document.getElementById("answerArea").classList.toggle("hidden",isTest);
+ document.getElementById("answerInput").value="";
+ if(isTest){
+  q[1].forEach((v,i)=>{
+   let b=document.createElement("button");
+   b.className="option";
+   b.textContent=String.fromCharCode(65+i)+") "+v;
+   b.onclick=()=>selectAnswer(i);
+   document.getElementById("options").appendChild(b);
+  });
+ }
+}
+
+function selectAnswer(i){
+ if(answered)return;
+ selected=i;answered=true;
+ let correct=questions[current][2];
+ document.querySelectorAll(".option").forEach((b,n)=>{
+  b.disabled=true;
+  if(n===correct)b.classList.add("correct");
+  if(n===i&&i!==correct)b.classList.add("wrong");
+ });
+ if(i===correct)correctAnswer();
+ else incorrectAnswer("To‘g‘ri javob: "+questions[current][1][correct]);
+}
+
+function normalize(s){
+ return String(s).toLowerCase().trim()
+ .replace(/[’‘`]/g,"'")
+ .replace(/[.,!?]/g,"")
+ .replace(/\s+/g," ");
+}
+
+function checkWritten(){
+ if(answered)return;
+ let v=document.getElementById("answerInput").value.trim();
+ if(!v){alert("Javobingizni yozing!");return;}
+ answered=true;
+ if(normalize(v)===normalize(questions[current][1]))correctAnswer();
+ else incorrectAnswer("Namunaviy javob: "+questions[current][1]);
+}
+
+function correctAnswer(){
+ right++;score+=10;updateStats();
+ let f=document.getElementById("feedback");
+ f.className="feedback good";
+ f.textContent="✅ Barakalla! To‘g‘ri javob. +10 ball";
+ showNext();
+}
+
+function incorrectAnswer(msg){
+ wrong++;score+=1;updateStats();
+ let f=document.getElementById("feedback");
+ f.className="feedback bad";
+ f.textContent="❌ Javob noto‘g‘ri. +1 ball. "+msg;
+ showNext();
+}
+
+function showNext(){
+ document.getElementById("nextBtn").classList.remove("hidden");
+}
+
+function nextQuestion(){
+ current++;
+ if(current>=50){finishGame();return;}
+ showQuestion();
+}
+
+function updateStats(){
+ document.getElementById("score").textContent=score;
+ document.getElementById("right").textContent=right;
+ document.getElementById("wrong").textContent=wrong;
+}
+
+function finishGame(){
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("finalScore").textContent=score;
+ document.getElementById("finalRight").textContent=right;
+ document.getElementById("finalWrong").textContent=wrong;
+}
+
+function restartGame(){startGame(mode)}
+
+function exitGame(){
+ if(!confirm("Bo‘limdan chiqmoqchimisiz? Natijangiz saqlanmaydi."))return;
+ backMenu();
+}
+
+function backMenu(){
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("menu").classList.remove("hidden");
+}
+</script>
+</body>
+</html>

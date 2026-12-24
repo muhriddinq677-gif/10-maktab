@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tabiiy fanlar olami</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ background:linear-gradient(135deg,#071b2e,#123c4b,#155b55);
+ color:white;padding:18px;
+}
+button{cursor:pointer;font-family:inherit}
+header{text-align:center;padding:22px 10px}
+header .planet{font-size:48px}
+header h1{font-size:30px;margin:10px 0;color:#8fffe0}
+header p{color:#c6e9e6}
+.container{max-width:850px;margin:auto}
+.top-links{display:flex;justify-content:space-between;gap:10px;margin-bottom:20px}
+.link-btn,.exit-btn{
+ border:1px solid #5de0c0;background:#123c4b;color:white;
+ padding:11px 15px;border-radius:12px;text-decoration:none;
+ font-weight:bold;font-size:13px;
+}
+.section-title{text-align:center;margin:25px 0 18px}
+.section-title h2{color:#a4ffe5;margin-bottom:8px}
+.subjects{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.subject{
+ border:1px solid #4acdb2;background:linear-gradient(145deg,#164b55,#102c42);
+ padding:22px 15px;border-radius:20px;text-align:center;
+ transition:.2s;min-height:170px;
+}
+.subject:hover{transform:translateY(-4px);background:#1b5a60}
+.subject .emoji{font-size:43px;margin-bottom:12px}
+.subject h3{font-size:19px;margin-bottom:8px}
+.subject p{color:#c5e8e2;font-size:13px}
+.subject button{
+ margin-top:14px;padding:10px 20px;border:0;border-radius:10px;
+ background:#74f0ca;color:#07332f;font-weight:bold;
+}
+#game{display:none}
+.game-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:18px}
+.score{
+ background:#123e4c;border:1px solid #54d9ba;
+ padding:10px 15px;border-radius:12px;font-weight:bold;
+}
+.progress-wrap{height:9px;background:#23444d;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress{height:100%;width:0;background:#70f0c8;transition:.3s}
+.question-card{
+ background:#102f43;border:1px solid #4bcdb1;
+ padding:23px;border-radius:20px;margin-top:15px;
+}
+.number{color:#7ff3d1;font-size:14px;margin-bottom:12px}
+.question{font-size:21px;line-height:1.5;margin-bottom:22px}
+.answers{display:grid;gap:11px}
+.answer{
+ text-align:left;padding:15px;border-radius:12px;
+ border:1px solid #477b7c;background:#174252;color:white;
+ font-size:16px;transition:.2s;
+}
+.answer:hover:not(:disabled){background:#21616a}
+.answer:disabled{cursor:default;opacity:1}
+.answer.correct{background:#176b4e;border-color:#5affb6}
+.answer.wrong{background:#803d43;border-color:#ff9292}
+.feedback{min-height:28px;margin-top:17px;font-weight:bold}
+.next-btn,.restart-btn,.menu-btn{
+ border:0;padding:13px 20px;border-radius:12px;
+ font-weight:bold;margin-top:15px;
+}
+.next-btn{background:#73f0c9;color:#07352d;width:100%;font-size:16px}
+.restart-btn{background:#73f0c9;color:#07352d}
+.menu-btn{background:#254c5a;color:white;margin-left:8px}
+.result{text-align:center;padding:30px 15px}
+.result .big{font-size:55px;margin-bottom:15px}
+.result h2{color:#8fffe0;margin-bottom:15px}
+.result p{font-size:18px;margin:10px}
+.hidden{display:none!important}
+@media(max-width:550px){
+ header h1{font-size:24px}
+ .subjects{grid-template-columns:1fr}
+ .subject{min-height:145px}
+ .question{font-size:18px}
+ .question-card{padding:17px}
+ .top-links{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+ <div class="planet">🌍 🔬 🪐</div>
+ <h1>TABIIY FANLAR OLAMI</h1>
+ <p>Bilimingni sinab ko‘r va yangi bilimlarni kashf et!</p>
+</header>
+
+<div class="top-links">
+ <a class="link-btn" href="index.html">⌂ Asosiy sahifa</a>
+ <a class="link-btn" href="oyinlar.html">🎮 O‘yinlar</a>
+</div>
+
+<section id="menu">
+ <div class="section-title">
+  <h2>O‘zingga kerakli fanni tanla</h2>
+  <p>Har bir fandan 25 tadan savol</p>
+ </div>
+ <div class="subjects">
+  <div class="subject">
+   <div class="emoji">🧬</div>
+   <h3>Biologiya va kimyo</h3>
+   <p>Organizmlar, hujayralar va moddalar</p>
+   <button onclick="startGame('bio')">Boshlash →</button>
+  </div>
+  <div class="subject">
+   <div class="emoji">🌍</div>
+   <h3>Geografiya</h3>
+   <p>Yer, mamlakatlar va tabiat</p>
+   <button onclick="startGame('geo')">Boshlash →</button>
+  </div>
+  <div class="subject">
+   <div class="emoji">⚛️</div>
+   <h3>Fizika</h3>
+   <p>Harakat, kuch va energiya</p>
+   <button onclick="startGame('fiz')">Boshlash →</button>
+  </div>
+  <div class="subject">
+   <div class="emoji">🚀</div>
+   <h3>Astronomiya</h3>
+   <p>Koinot, sayyoralar va yulduzlar</p>
+   <button onclick="startGame('astro')">Boshlash →</button>
+  </div>
+ </div>
+</section>
+
+<section id="game">
+ <div class="game-top">
+  <button class="exit-btn" onclick="backToMenu()">✕ Chiqish</button>
+  <div class="score">⭐ Ball: <span id="score">0</span></div>
+ </div>
+ <div class="section-title">
+  <h2 id="subjectName">Fan</h2>
+  <p id="questionCount">1 / 25</p>
+ </div>
+ <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+ <div class="question-card" id="questionCard">
+  <div class="number" id="number">1-savol</div>
+  <div class="question" id="question"></div>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback"></div>
+  <button class="next-btn hidden" id="nextBtn" onclick="nextQuestion()">Keyingi savol →</button>
+ </div>
+ <div class="result hidden" id="result">
+  <div class="big">🏆</div>
+  <h2>Bo‘lim yakunlandi!</h2>
+  <p id="resultScore"></p>
+  <p id="resultCorrect"></p>
+  <button class="restart-btn" onclick="restartGame()">🔄 Qayta boshlash</button>
+  <button class="menu-btn" onclick="backToMenu()">Bo‘limlar</button>
+ </div>
+</section>
+</div>
+
+<script>
+const questions = {
+bio: [
+["Tirik organizmlarning eng kichik tuzilish va funksional birligi nima?",["Hujayra","To‘qima","Organ","Molekula"],0],
+["Fotosintez jarayoni asosan qaysi organoidda sodir bo‘ladi?",["Mitoxondriya","Xloroplast","Yadro","Ribosoma"],1],
+["Inson tanasida qonni haydaydigan organ qaysi?",["O‘pka","Jigar","Yurak","Buyrak"],2],
+["Suvning kimyoviy formulasi qaysi?",["CO₂","O₂","H₂O","NaCl"],2],
+["Osh tuzining kimyoviy formulasi qaysi?",["NaCl","HCl","H₂SO₄","CaCO₃"],0],
+["O‘simliklar fotosintezda qaysi gazni yutadi?",["Kislorod","Azot","Karbonat angidrid","Vodorod"],2],
+["Inson nafas olganda organizmga asosan qaysi gaz kerak?",["Kislorod","Geliy","Vodorod","Metan"],0],
+["Atom yadrosida qaysi zarrachalar joylashgan?",["Elektron va proton","Proton va neytron","Faqat elektron","Faqat neytron"],1],
+["Moddaning kimyoviy xossalarini saqlovchi eng kichik zarracha nima?",["Hujayra","Molekula","To‘qima","Organ"],1],
+["Qaysi organ qonni filtrlashda muhim rol o‘ynaydi?",["Buyrak","Oshqozon","Yurak","Taloq"],0],
+["Kislorodning kimyoviy belgisi qaysi?",["K","O","C","N"],1],
+["O‘simlik ildizining asosiy vazifalaridan biri nima?",["Urug‘ hosil qilish","Suv va mineral moddalarni shimish","Changlatish","Meva hosil qilish"],1],
+["Qaysi modda kislota hisoblanadi?",["NaOH","HCl","NaCl","CaO"],1],
+["Qon tarkibida kislorod tashishda qaysi hujayralar qatnashadi?",["Leykotsitlar","Eritrotsitlar","Trombotsitlar","Neyronlar"],1],
+["Davriy jadvalni yaratgan olim kim?",["Nyuton","Mendeleyev","Darvin","Lomonosov"],1],
+["Inson organizmida ovqat hazm qilish qaysi organda boshlanadi?",["Oshqozon","Og‘iz bo‘shlig‘i","Ingichka ichak","Jigar"],1],
+["Temirning kimyoviy belgisi qaysi?",["Te","Ir","Fe","F"],2],
+["Suyaklar va mushaklar birgalikda qaysi tizimni tashkil etadi?",["Nafas olish","Tayanch-harakat","Qon aylanish","Hazm qilish"],1],
+["Qaysi modda oddiy modda hisoblanadi?",["Suv","Karbonat angidrid","Kislorod","Osh tuzi"],2],
+["O‘simliklarda suv bug‘lanishi asosan qaysi qism orqali sodir bo‘ladi?",["Ildiz tuklari","Barg og‘izchalari","Urug‘","Gul"],1],
+["Neytron qanday elektr zaryadga ega?",["Musbat","Manfiy","Zaryadsiz","O‘zgaruvchan"],2],
+["Qaysi vitamin quyosh nuri ta’sirida terida hosil bo‘lishi mumkin?",["A vitamini","B₁ vitamini","D vitamini","C vitamini"],2],
+["Kimyoviy reaksiyada boshlang‘ich moddalar nima deyiladi?",["Mahsulotlar","Reagentlar","Eritmalar","Katalizatorlar"],1],
+["Genetik axborotning asosiy tashuvchisi nima?",["DNK","Suv","Yog‘","Kraxmal"],0],
+["Neytrallanish reaksiyasida kislota va ishqor ta’sirlashganda odatda nima hosil bo‘ladi?",["Tuz va suv","Faqat gaz","Faqat metall","Shakar"],0]
+],
+geo: [
+["Yer yuzasining eng katta okeani qaysi?",["Atlantika","Hind","Tinch","Shimoliy Muz"],2],
+["Dunyodagi eng baland cho‘qqi qaysi?",["Elbrus","Everest","Kilimanjaro","Montblan"],1],
+["Yerning tabiiy yo‘ldoshi nima?",["Mars","Oy","Quyosh","Venera"],1],
+["O‘zbekiston qaysi materikda joylashgan?",["Afrika","Janubiy Amerika","Yevrosiyo","Avstraliya"],2],
+["Dunyodagi eng katta materik qaysi?",["Afrika","Yevrosiyo","Antarktida","Shimoliy Amerika"],1],
+["Ekvator Yer sharini qanday qismlarga ajratadi?",["Sharq va g‘arb","Shimoliy va janubiy yarimsharlar","Quruqlik va suv","Tropik va qutb"],1],
+["Atmosferaning eng quyi qatlami qaysi?",["Stratosfera","Mezosfera","Troposfera","Termosfera"],2],
+["Dunyodagi eng katta issiq cho‘l qaysi?",["Gobi","Sahroi Kabir","Qizilqum","Kalahari"],1],
+["O‘zbekistonning poytaxti qaysi shahar?",["Samarqand","Buxoro","Toshkent","Nukus"],2],
+["Nil daryosi qaysi materikda joylashgan?",["Osiyo","Afrika","Yevropa","Avstraliya"],1],
+["Yerning Quyosh atrofida aylanishi natijasida nima yuz beradi?",["Kun va tun","Fasllar almashinuvi","Oy fazalari","Zilzila"],1],
+["Dunyoning eng chuqur ko‘li qaysi?",["Baykal","Viktoriya","Orol","Tanganika"],0],
+["Xaritalarda balandlikni ko‘rsatish uchun ko‘pincha qaysi chiziqlardan foydalaniladi?",["Meridianlar","Parallellar","Gorizontallar","Izobarlar"],2],
+["Qaysi davlat hududi jihatidan eng katta?",["Kanada","Xitoy","Rossiya","AQSH"],2],
+["O‘zbekistonning eng uzun daryolaridan biri qaysi?",["Amazonka","Amudaryo","Nil","Dunay"],1],
+["Yer yuzasining suv bilan qoplangan qismi taxminan necha foiz?",["29%","50%","71%","90%"],2],
+["Vulqon otilishi ko‘proq qaysi jarayon bilan bog‘liq?",["Atmosfera bosimi","Yer ichki kuchlari","Dengiz to‘lqinlari","Shamol"],1],
+["Qaysi okean Afrika va Avstraliya oralig‘ida joylashgan?",["Tinch","Atlantika","Hind","Shimoliy Muz"],2],
+["Meridianlar qanday yo‘nalishda o‘tadi?",["G‘arbdan sharqqa","Shimoldan janubga","Faqat ekvator bo‘ylab","Aylana shaklida"],1],
+["Qaysi tabiiy hodisa yer po‘stining tebranishidir?",["Tsunami","Zilzila","Bo‘ron","Qurg‘oqchilik"],1],
+["Orol dengizi qaysi hududda joylashgan?",["Markaziy Osiyo","Janubiy Osiyo","G‘arbiy Yevropa","Sharqiy Afrika"],0],
+["Ob-havo hodisalari asosan atmosferaning qaysi qatlamida sodir bo‘ladi?",["Troposfera","Stratosfera","Ekzosfera","Termosfera"],0],
+["Qaysi tog‘ tizmasi O‘zbekiston hududidan o‘tadi?",["Alp","Tyanshan","And","Himolay"],1],
+["Dunyoning eng katta oroli qaysi?",["Madagaskar","Grenlandiya","Yangi Gvineya","Borneo"],1],
+["Yerning o‘z o‘qi atrofida aylanishi natijasida nima almashinadi?",["Fasllar","Kun va tun","Oylar","Yillar"],1]
+],
+fiz: [
+["Kuchning SI sistemasidagi birligi qaysi?",["Joul","Nyuton","Vatt","Paskal"],1],
+["Tezlikni topish formulasi qaysi?",["v=s/t","v=s·t","v=t/s","v=m·g"],0],
+["Jismning massasi qaysi asbob bilan o‘lchanadi?",["Termometr","Tarozi","Dinamometr","Barometr"],1],
+["Elektr tokining SI birligi qaysi?",["Volt","Om","Amper","Vatt"],2],
+["Suv normal atmosfera bosimida necha darajada qaynaydi?",["0°C","50°C","100°C","150°C"],2],
+["Yer jismlarni o‘ziga tortadigan kuch qanday ataladi?",["Ishqalanish","Og‘irlik kuchi","Elastiklik","Magnit kuchi"],1],
+["Energiya SI sistemasida qaysi birlikda o‘lchanadi?",["Joul","Nyuton","Amper","Metr"],0],
+["Zichlikni hisoblash formulasi qaysi?",["ρ=m/V","ρ=V/m","ρ=m·V","ρ=F/S"],0],
+["Yorug‘lik vakuumda taxminan qanday tezlikda tarqaladi?",["300 km/s","300 000 km/s","30 km/s","3 000 km/s"],1],
+["Elektr kuchlanishining birligi qaysi?",["Amper","Om","Volt","Joul"],2],
+["Bosimni hisoblash formulasi qaysi?",["p=F/S","p=m/V","p=s/t","p=F·S"],0],
+["Tovush vakuumda tarqaladimi?",["Ha","Yo‘q","Faqat kechasi","Faqat issiqda"],1],
+["Haroratni o‘lchaydigan asbob nima?",["Barometr","Termometr","Dinamometr","Ampermetr"],1],
+["Ishning fizikadagi formulasi qaysi?",["A=F·s","A=m/V","A=U/I","A=s/t"],0],
+["Jismning tezligi o‘zgarsa, u qanday harakat qilmoqda?",["Tekis","Notekis","Tinch","Aylanmaydigan"],1],
+["Magnitning qaysi qutblari bir-birini tortadi?",["Bir xil qutblar","Qarama-qarshi qutblar","Har qanday qutblar itaradi","Qutblar ta’sirlashmaydi"],1],
+["Quvvatning SI birligi qaysi?",["Vatt","Joul","Nyuton","Paskal"],0],
+["Yorug‘likning qaytishi qaysi hodisada kuzatiladi?",["Ko‘zgu","Qaynash","Bug‘lanish","Erish"],0],
+["Jismning inersiyasi nimaga bog‘liq?",["Rangiga","Massasiga","Haroratiga","Shaklining rangiga"],1],
+["Suyuqlikning gaz holatiga o‘tishi nima deyiladi?",["Muzlash","Kondensatsiya","Bug‘lanish","Erish"],2],
+["Ketma-ket ulangan elektr zanjirida tok kuchi qanday bo‘ladi?",["Har joyda bir xil","Har joyda turlicha","Nolga teng","Faqat boshida bor"],0],
+["Yerda erkin tushish tezlanishi taxminan qancha?",["1,8 m/s²","9,8 m/s²","98 m/s²","100 m/s²"],1],
+["Yassi ko‘zgu tasvirni qanday hosil qiladi?",["Haqiqiy va teskari","Mavhum va to‘g‘ri","Faqat kichraygan","Tasvir hosil qilmaydi"],1],
+["Qattiq jismning suyuqlikka aylanishi nima deyiladi?",["Qotish","Erish","Bug‘lanish","Kondensatsiya"],1],
+["Elektr qarshiligining birligi qaysi?",["Volt","Om","Amper","Vatt"],1]
+],
+astro: [
+["Quyosh qanday osmon jismi hisoblanadi?",["Sayyora","Yulduz","Yo‘ldosh","Asteroid"],1],
+["Quyosh tizimida nechta sayyora bor?",["7 ta","8 ta","9 ta","10 ta"],1],
+["Quyoshga eng yaqin sayyora qaysi?",["Venera","Yer","Merkuriy","Mars"],2],
+["Quyosh tizimidagi eng katta sayyora qaysi?",["Saturn","Yupiter","Neptun","Yer"],1],
+["Qizil sayyora deb qaysi sayyoraga aytiladi?",["Mars","Venera","Merkuriy","Uran"],0],
+["Yer Quyosh atrofini taxminan qancha vaqtda bir marta aylanadi?",["24 soatda","30 kunda","365 kunda","12 soatda"],2],
+["Quyosh tizimidagi halqalari bilan mashhur sayyora qaysi?",["Mars","Saturn","Merkuriy","Yer"],1],
+["Oy nima?",["Yulduz","Yerning tabiiy yo‘ldoshi","Sayyora","Kometa"],1],
+["Yulduzlar energiyani asosan qaysi jarayon orqali hosil qiladi?",["Yonish","Yadro sintezi","Bug‘lanish","Ishqalanish"],1],
+["Quyosh tizimining markazida nima joylashgan?",["Yer","Yupiter","Quyosh","Oy"],2],
+["Koinotdagi milliardlab yulduzlardan tashkil topgan ulkan tizim nima deyiladi?",["Asteroid","Galaktika","Kometa","Meteorit"],1],
+["Biz joylashgan galaktikaning nomi nima?",["Andromeda","Somon yo‘li","Bode","Sombrero"],1],
+["Yer atmosferasiga kirib yonib ketadigan kichik kosmik jism izi nima deyiladi?",["Meteor","Sayyora","Galaktika","Yo‘ldosh"],0],
+["Quyosh nuri Yerga taxminan qancha vaqtda yetib keladi?",["8 daqiqa 20 soniyada","1 soatda","1 soniyada","24 soatda"],0],
+["Qaysi sayyora Quyosh tizimida eng uzoqda joylashgan?",["Saturn","Uran","Neptun","Yupiter"],2],
+["Oy fazalarining almashinishiga nima sabab bo‘ladi?",["Oy shaklining o‘zgarishi","Oy va Yerning o‘zaro joylashuvi","Quyoshning yo‘qolishi","Oy haroratining o‘zgarishi"],1],
+["Quyosh tutilishi qachon yuz beradi?",["Yer Quyosh bilan Oy orasida bo‘lganda","Oy Quyosh va Yer orasidan o‘tganda","Mars Quyoshni to‘sganda","Quyosh Yerga yaqinlashganda"],1],
+["Astronomiya fani nimani o‘rganadi?",["Faqat ob-havoni","Osmon jismlari va koinotni","Faqat tog‘larni","Faqat tirik organizmlarni"],1],
+["Qaysi sayyora o‘z o‘qi atrofida deyarli yonboshlab aylanadi?",["Uran","Mars","Merkuriy","Yer"],0],
+["Kometa asosan nimalardan tashkil topadi?",["Muz, chang va toshlardan","Faqat temirdan","Faqat gazdan","Faqat suvdan"],0],
+["Quyosh energiyasining asosiy manbai qaysi elementlar sintezidir?",["Kislorod va azot","Vodorod yadrolarining geliyga aylanishi","Temir va mis","Uglerod va kislorod"],1],
+["Yerning tabiiy yo‘ldoshi Oyda atmosfera qanday?",["Yer kabi zich","Juda siyrak","Juda qalin","Suv bug‘iga to‘la"],1],
+["Qaysi asbob osmon jismlarini kuzatishda ishlatiladi?",["Mikroskop","Teleskop","Termometr","Barometr"],1],
+["Yulduzlarning rangi nimaga bog‘liq?",["Faqat kattaligiga","Yuzasining haroratiga","Yerga yaqinligiga","Nomiga"],1],
+["Quyosh tizimidagi eng issiq sayyora qaysi?",["Merkuriy","Venera","Mars","Neptun"],1]
+]
+};
+
+const names={
+ bio:"🧬 Biologiya va kimyo",
+ geo:"🌍 Geografiya",
+ fiz:"⚛️ Fizika",
+ astro:"🚀 Astronomiya"
+};
+
+let currentKey="";
+let gameQuestions=[];
+let index=0;
+let score=0;
+let correctCount=0;
+let answered=false;
+
+function shuffle(arr){
+ const a=[...arr];
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+
+function startGame(key){
+ currentKey=key;
+ gameQuestions=shuffle(questions[key]).map(q=>({
+  text:q[0],
+  options:shuffle(q[1].map((v,i)=>({text:v,correct:i===q[2]})))
+ }));
+ index=0;
+ score=0;
+ correctCount=0;
+ document.getElementById("menu").style.display="none";
+ document.getElementById("game").style.display="block";
+ document.getElementById("subjectName").textContent=names[key];
+ document.getElementById("questionCard").classList.remove("hidden");
+ document.getElementById("result").classList.add("hidden");
+ showQuestion();
+}
+
+function showQuestion(){
+ answered=false;
+ const q=gameQuestions[index];
+ document.getElementById("number").textContent=(index+1)+"-savol";
+ document.getElementById("questionCount").textContent=(index+1)+" / 25";
+ document.getElementById("question").textContent=q.text;
+ document.getElementById("score").textContent=score;
+ document.getElementById("progress").style.width=(index/25*100)+"%";
+ document.getElementById("feedback").textContent="";
+ document.getElementById("nextBtn").classList.add("hidden");
+ const area=document.getElementById("answers");
+ area.innerHTML="";
+ q.options.forEach((option,i)=>{
+  const btn=document.createElement("button");
+  btn.className="answer";
+  btn.textContent=String.fromCharCode(65+i)+") "+option.text;
+  btn.onclick=()=>chooseAnswer(i);
+  area.appendChild(btn);
+ });
+}
+
+function chooseAnswer(choice){
+ if(answered)return;
+ answered=true;
+ const q=gameQuestions[index];
+ const buttons=document.querySelectorAll(".answer");
+ const selected=q.options[choice];
+ if(selected.correct){
+  score+=10;
+  correctCount++;
+  buttons[choice].classList.add("correct");
+  document.getElementById("feedback").textContent="✅ To‘g‘ri! +10 ball";
+  document.getElementById("feedback").style.color="#75ffc2";
+ }else{
+  score+=1;
+  buttons[choice].classList.add("wrong");
+  const correctIndex=q.options.findIndex(x=>x.correct);
+  buttons[correctIndex].classList.add("correct");
+  document.getElementById("feedback").textContent="❌ Noto‘g‘ri! +1 ball. To‘g‘ri javob: "+q.options[correctIndex].text;
+  document.getElementById("feedback").style.color="#ffaaaa";
+ }
+ buttons.forEach(b=>b.disabled=true);
+ document.getElementById("score").textContent=score;
+ document.getElementById("nextBtn").classList.remove("hidden");
+ document.getElementById("nextBtn").textContent=
+  index===24?"Natijani ko‘rish 🏆":"Keyingi savol →";
+}
+
+function nextQuestion(){
+ if(!answered)return;
+ index++;
+ if(index>=25){
+  finishGame();
+ }else{
+  showQuestion();
+ }
+}
+
+function finishGame(){
+ document.getElementById("questionCard").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("progress").style.width="100%";
+ document.getElementById("resultScore").textContent="To‘plagan ballingiz: "+score;
+ document.getElementById("resultCorrect").textContent=
+  "To‘g‘ri javoblar: "+correctCount+" / 25";
+}
+
+function restartGame(){
+ startGame(currentKey);
+}
+
+function backToMenu(){
+ document.getElementById("game").style.display="none";
+ document.getElementById("menu").style.display="block";
+}
+</script>
+</body>
+</html>
