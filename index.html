@@ -73,6 +73,47 @@ button:focus-visible,a:focus-visible{outline:3px solid #f59e0b}
 .score-info small{display:block;color:#7b849d}
 .score-points{background:#ffedba;padding:8px;border-radius:10px;font-weight:800;white-space:nowrap}
 .score-summary{background:#fff4d0;padding:15px;border-radius:14px;margin:17px 0;line-height:1.8}
+ /* Ijtimoiy tarmoqlar */
+.drawer {
+    display: flex;
+    flex-direction: column;
+}
+
+.social-footer {
+    margin-top: auto;
+    padding: 18px 10px 22px;
+    text-align: center;
+}
+
+.social-footer p {
+    color: rgba(255,255,255,0.7);
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+}
+
+.social-icons a {
+    color: white;
+    opacity: 0.8;
+    transition: 0.2s;
+    display: flex;
+}
+
+.social-icons a:hover {
+    opacity: 1;
+    transform: scale(1.12);
+}
+
+.social-icons svg {
+    width: 21px;
+    height: 21px;
+}
 
 /* PROFILNI O‘CHIRISH OYNASI */
 .delete-modal{
@@ -169,6 +210,37 @@ button:focus-visible,a:focus-visible{outline:3px solid #f59e0b}
 <a class="manager" href="vazifa-qoshish.html">📚 Vazifa qo‘yish</a>
 <a href="natijalar.html">🏆 Natijalarim</a>
 <a class="manager" href="topshiriqlar.html">📥 Topshirilgan ishlar</a>
+ <div class="social-footer">
+    <p> Iltimos quyidagi kanallarga obuna bo‘ling</p>
+
+    <div class="social-icons">
+
+        <a href="https://www.youtube.com/@qurbonov_2011"
+           target="_blank" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/>
+            </svg>
+        </a>
+
+        <a href="https://www.instagram.com/qurbonov_201102"
+           target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="18" cy="6" r="1" fill="currentColor"/>
+            </svg>
+        </a>
+
+        <a href="https://t.me/uzdev_dasturlash"
+           target="_blank" aria-label="Telegram">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21.9 4.6 18.7 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.1 13.6l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L20.8 3.1c.9-.3 1.6.2 1.1 1.5Z"/>
+            </svg>
+        </a>
+
+    </div>
+</div>
 </aside>
 
 <aside id="calendar" class="calendar-panel">
@@ -579,7 +651,7 @@ function renderCalendar(){
   new Intl.DateTimeFormat("uz-UZ",{
    month:"long",
    year:"numeric"
-  }).format(date);
+     }).format(date);
 
  document.getElementById("days").innerHTML=
   ["Du","Se","Ch","Pa","Ju","Sh","Ya"]
@@ -640,7 +712,6 @@ function testPoints(r){
 
  return correct*10+wrong;
 }
-
 function renderScoreboard(){
 
  const list=document.getElementById("scoreList");
@@ -716,8 +787,7 @@ function renderScoreboard(){
    seen.add(work);
    points+=10;
   });
-
-  return {
+   return {
    id,
    n,
    points,
@@ -776,8 +846,7 @@ function renderScoreboard(){
   row.append(rank,avatar,info,pts);
   list.append(row);
  });
-
-}
+  }
 
 renderScoreboard();
 </script>
