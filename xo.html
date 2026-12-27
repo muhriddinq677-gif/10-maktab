@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X va O | 10-maktab</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f5ff;
+  color: #233252;
+  min-height: 100vh;
+}
+
+header {
+  background: white;
+  padding: 17px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 3px 15px #0000000d;
+}
+
+header h2 {
+  font-size: 20px;
+}
+
+.back {
+  text-decoration: none;
+  color: #3657df;
+  font-weight: bold;
+}
+
+.container {
+  width: 92%;
+  max-width: 520px;
+  margin: 25px auto;
+}
+
+.banner {
+  background: linear-gradient(120deg,#3657df,#8062ed);
+  color: white;
+  padding: 27px 20px;
+  border-radius: 22px;
+  text-align: center;
+}
+
+.banner h1 {
+  font-size: 29px;
+  margin-bottom: 10px;
+}
+
+.banner p {
+  line-height: 1.5;
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.score {
+  background: white;
+  padding: 20px;
+  text-align: center;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px #263c7510;
+}
+
+.score h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.score strong {
+  font-size: 34px;
+}
+
+.x-color {
+  color: #3657df;
+}
+
+.o-color {
+  color: #ec6594;
+}
+
+.turn {
+  background: white;
+  border-radius: 15px;
+  padding: 17px;
+  text-align: center;
+  font-size: 19px;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  background: #dce4ff;
+  padding: 10px;
+  border-radius: 22px;
+}
+
+.cell {
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 15px;
+  background: white;
+  font-size: 55px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 3px 8px #0000000b;
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.cell.x {
+  color: #3657df;
+}
+
+.cell.o {
+  color: #ec6594;
+}
+
+.result {
+  display: none;
+  background: white;
+  margin-top: 20px;
+  padding: 22px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 5px 20px #263c7510;
+}
+
+.result h2 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.result p {
+  color: #77839b;
+  margin-bottom: 17px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn {
+  border: none;
+  border-radius: 14px;
+  padding: 15px 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.restart {
+  background: linear-gradient(120deg,#3657df,#8062ed);
+  color: white;
+}
+
+.reset {
+  background: #e8edff;
+  color: #3657df;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8993a8;
+  font-size: 13px;
+}
+
+@media(max-width:380px) {
+  .cell {
+    font-size: 43px;
+  }
+
+  .banner h1 {
+    font-size: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="oyinlar.html" class="back">← Orqaga</a>
+  <h2>🏫 10-maktab</h2>
+</header>
+
+<main class="container">
+
+  <section class="banner">
+    <h1>❌ X va O ⭕</h1>
+    <p>Ikki o‘yinchi bellashuvi! Navbat bilan belgilarni joylashtiring va g‘alaba qozoning.</p>
+  </section>
+
+  <section class="scoreboard">
+
+    <div class="score">
+      <h3 class="x-color">❌ 1-o‘yinchi</h3>
+      <strong class="x-color" id="scoreX">0</strong>
+    </div>
+
+    <div class="score">
+      <h3 class="o-color">⭕ 2-o‘yinchi</h3>
+      <strong class="o-color" id="scoreO">0</strong>
+    </div>
+
+  </section>
+
+  <div class="turn" id="turn">
+    ❌ 1-o‘yinchi navbati
+  </div>
+
+  <section class="board" id="board">
+
+    <button class="cell" data-index="0"></button>
+    <button class="cell" data-index="1"></button>
+    <button class="cell" data-index="2"></button>
+
+    <button class="cell" data-index="3"></button>
+    <button class="cell" data-index="4"></button>
+    <button class="cell" data-index="5"></button>
+
+    <button class="cell" data-index="6"></button>
+    <button class="cell" data-index="7"></button>
+    <button class="cell" data-index="8"></button>
+
+  </section>
+
+  <section class="result" id="result">
+    <h2 id="resultTitle">🎉 G‘olib!</h2>
+    <p id="resultText">Ajoyib o‘yin!</p>
+    <button class="btn restart" onclick="newRound()">
+      🔄 Yana o‘ynash
+    </button>
+  </section>
+
+  <div class="buttons">
+    <button class="btn restart" onclick="newRound()">
+      🔄 Qayta boshlash
+    </button>
+
+    <button class="btn reset" onclick="resetAll()">
+      🗑 Hisobni tozalash
+    </button>
+  </div>
+
+</main>
+
+<footer>
+  © 10-maktab | X va O o‘yini
+</footer>
+
+<script>
+let board = ["","","","","","","","",""];
+let currentPlayer = "X";
+let gameOver = false;
+
+let scoreX = 0;
+let scoreO = 0;
+
+const cells = document.querySelectorAll(".cell");
+
+const turn = document.getElementById("turn");
+const result = document.getElementById("result");
+const resultTitle = document.getElementById("resultTitle");
+const resultText = document.getElementById("resultText");
+
+const winningLines = [
+  [0,1,2],
+  [3,4,5],
+  [6,7,8],
+  [0,3,6],
+  [1,4,7],
+  [2,5,8],
+  [0,4,8],
+  [2,4,6]
+];
+
+cells.forEach(cell => {
+  cell.addEventListener("click", () => {
+    const index = Number(cell.dataset.index);
+
+    if (board[index] !== "" || gameOver) return;
+
+    board[index] = currentPlayer;
+
+    cell.textContent = currentPlayer;
+    cell.classList.add(currentPlayer.toLowerCase());
+
+    checkWinner();
+  });
+});
+
+function checkWinner() {
+
+  let winner = null;
+
+  for (const line of winningLines) {
+    const [a,b,c] = line;
+
+    if (
+      board[a] &&
+      board[a] === board[b] &&
+      board[b] === board[c]
+    ) {
+      winner = board[a];
+
+      cells[a].style.background = "#dff8e9";
+      cells[b].style.background = "#dff8e9";
+      cells[c].style.background = "#dff8e9";
+
+      break;
+    }
+  }
+
+  if (winner) {
+    gameOver = true;
+
+    if (winner === "X") {
+      scoreX++;
+      document.getElementById("scoreX").textContent = scoreX;
+      resultTitle.textContent = "🎉 1-o‘yinchi g‘olib!";
+    } else {
+      scoreO++;
+      document.getElementById("scoreO").textContent = scoreO;
+      resultTitle.textContent = "🎉 2-o‘yinchi g‘olib!";
+    }
+
+    resultText.textContent = "Tabriklaymiz! Ajoyib o‘yin!";
+    showResult();
+    return;
+  }
+
+  if (board.every(cell => cell !== "")) {
+    gameOver = true;
+    resultTitle.textContent = "🤝 Durrang!";
+    resultText.textContent = "Hech kim yutmadi. Yana urinib ko‘ring!";
+    showResult();
+    return;
+  }
+
+  currentPlayer = currentPlayer === "X" ? "O" : "X";
+
+  updateTurn();
+}
+
+function updateTurn() {
+  if (currentPlayer === "X") {
+    turn.innerHTML = "❌ 1-o‘yinchi navbati";
+    turn.style.color = "#3657df";
+  } else {
+    turn.innerHTML = "⭕ 2-o‘yinchi navbati";
+    turn.style.color = "#ec6594";
+  }
+}
+
+function showResult() {
+  turn.textContent = "O‘yin tugadi!";
+  turn.style.color = "#233252";
+
+  result.style.display = "block";
+
+  cells.forEach(cell => {
+    cell.disabled = true;
+  });
+}
+
+function newRound() {
+  board = ["","","","","","","","",""];
+  currentPlayer = "X";
+  gameOver = false;
+
+  cells.forEach(cell => {
+    cell.textContent = "";
+    cell.disabled = false;
+    cell.className = "cell";
+    cell.style.background = "white";
+  });
+
+  result.style.display = "none";
+  updateTurn();
+}
+
+function resetAll() {
+  scoreX = 0;
+  scoreO = 0;
+
+  document.getElementById("scoreX").textContent = 0;
+  document.getElementById("scoreO").textContent = 0;
+
+  newRound();
+}
+</script>
+
+</body>
+</html>

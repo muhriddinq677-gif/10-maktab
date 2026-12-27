@@ -4,115 +4,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elektron kutubxona</title>
+<title>She’rlar</title>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f2f3fb;
- color:#252542;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-header{
- background:linear-gradient(135deg,#382b91,#8069ee);
- color:white;
- text-align:center;
- padding:30px 15px;
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101225;
+    color: white;
+    min-height: 100vh;
 }
-header h1{margin:0 0 8px}
-nav{
- display:flex;
- justify-content:center;
- gap:10px;
- flex-wrap:wrap;
- margin-top:20px;
+
+header {
+    padding: 30px 15px;
+    text-align: center;
+    background: linear-gradient(135deg, #5425a8, #252b70);
 }
-nav button{
- border:0;
- padding:12px 20px;
- border-radius:10px;
- background:white;
- color:#4939a5;
- font-weight:bold;
- cursor:pointer;
+
+header h1 {
+    font-size: 29px;
+    margin-bottom: 10px;
 }
-.container{max-width:1100px;margin:auto;padding:20px}
-.section{display:none}
-.section.active{display:block}
-h2{color:#4939a5}
-.search{
- width:100%;
- padding:14px;
- border:1px solid #ddd;
- border-radius:12px;
- font-size:16px;
- margin:10px 0 20px;
+
+header p {
+    color: #ddd;
+    font-size: 14px;
 }
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
- gap:15px;
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 20px 15px;
 }
-.card{
- background:white;
- padding:20px;
- border-radius:15px;
- box-shadow:0 4px 15px #00000010;
- cursor:pointer;
- border:2px solid transparent;
+
+.back {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    background: #34365d;
+    padding: 11px 16px;
+    border-radius: 10px;
+    margin-bottom: 20px;
 }
-.card:hover{border-color:#7965e8}
-.icon{font-size:38px}
-.card h3{font-size:17px;margin:10px 0}
-.card p{font-size:13px;color:#777}
-.modal{
- display:none;
- position:fixed;
- inset:0;
- background:#000a;
- z-index:10;
- padding:12px;
- overflow:auto;
+
+.search {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #44466d;
+    border-radius: 12px;
+    background: #1b1d36;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 20px;
 }
-.modal.show{display:block}
-.paper{
- max-width:750px;
- margin:20px auto;
- padding:25px;
- background:#fffdf7;
- border-radius:15px;
- min-height:300px;
+
+.poem {
+    background: #1b1d36;
+    border: 1px solid #303253;
+    padding: 17px;
+    border-radius: 13px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: .2s;
 }
-.paper h2{text-align:center}
-.author{text-align:center;color:#806b49}
-.poem{
- white-space:pre-wrap;
- text-align:center;
- font-family:Georgia,serif;
- font-size:19px;
- line-height:2;
- margin-top:25px;
+
+.poem:hover {
+    background: #29264b;
+    transform: translateY(-2px);
 }
-.close{
- background:#4939a5;
- color:white;
- border:0;
- padding:11px 18px;
- border-radius:9px;
- cursor:pointer;
+
+.poem h3 {
+    color: #d4b5ff;
+    margin-bottom: 7px;
+    font-size: 17px;
 }
-.pdfbox{
- max-width:1000px;
- margin:15px auto;
- background:white;
- padding:12px;
- border-radius:12px;
+
+.poem p {
+    color: #aaa;
+    font-size: 13px;
 }
-iframe{
- width:100%;
- height:78vh;
- border:0;
+
+#reader {
+    display: none;
+    background: #1b1d36;
+    border-radius: 15px;
+    padding: 22px;
+    margin-top: 20px;
+    border: 1px solid #45416e;
+}
+
+#reader h2 {
+    color: #d4b5ff;
+    margin-bottom: 8px;
+}
+
+#author {
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+#poemText {
+    white-space: pre-wrap;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.close {
+    background: #713fc0;
+    border: none;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+.empty {
+    text-align: center;
+    color: #aaa;
+    padding: 20px;
+    display: none;
 }
 </style>
 </head>
@@ -120,58 +137,40 @@ iframe{
 <body>
 
 <header>
- <h1>📚 Elektron kutubxona</h1>
- <p>She’rlar va adabiy asarlar</p>
- <nav>
-  <button onclick="showSection('poems')">📜 She’rlar</button>
-  <button onclick="showSection('books')">📖 Kitoblar</button>
-  <button><a class="tile green" href="index.html">«ortga</a>
- </button>
- </nav>
+    <h1>📜 She’rlar</h1>
+    <p>Eng sara she’rlar to‘plami</p>
 </header>
 
 <div class="container">
 
-<section id="poems" class="section active">
- <h2>📜 Madhiya va sheʼrlar</h2>
- <input class="search" id="search" placeholder="She’r yoki muallifni qidirish...">
- <div class="grid" id="poemGrid"></div>
-</section>
+    <a href="index.html" class="back">⬅ Asosiy sahifaga qaytish</a>
 
-<section id="books" class="section">
- <h2>📚 Koʻplab kitoblar va Darsliklar</h2>
- <div class="grid" id="bookGrid"></div>
-</section>
+    <input
+        type="text"
+        class="search"
+        id="search"
+        placeholder="🔍 She’r yoki muallifni qidirish..."
+        oninput="searchPoems()"
+    >
 
-</div>
+    <div id="poemList"></div>
 
-<div class="modal" id="poemModal">
- <div class="paper">
-  <button class="close" onclick="closePoem()">⬅ Orqaga</button>
-  <h2 id="poemTitle"></h2>
-  <div class="author" id="poemAuthor"></div>
-  <div class="poem" id="poemText"></div>
- </div>
-</div>
+    <div class="empty" id="empty">
+        Hech qanday she’r topilmadi.
+    </div>
 
-<div class="modal" id="pdfModal">
- <div class="pdfbox">
-  <button class="close" onclick="closePdf()">✕ Yopish</button>
-  <h3 id="pdfTitle"></h3>
-  <iframe id="pdfFrame"></iframe>
- </div>
+    <div id="reader">
+        <button class="close" onclick="closePoem()">⬅ She’rlar ro‘yxati</button>
+        <h2 id="title"></h2>
+        <p id="author"></p>
+        <div id="poemText"></div>
+    </div>
+
 </div>
 
 <script>
-
-// ===================================
-// 10 TA SHE'R
-// MATNLARNI O'ZING QO'SHASAN
-// ===================================
-
 const poems = [
-
-{
+ {
  title:"O‘zbekiston Respublikasi Davlat madhiyasi",
  author:"Abdulla Oripov",
  text:`
@@ -252,8 +251,7 @@ Oq sutu tuz hurmati,
 Erkin oʻgʻlingman, qabul et,
 Oʻzbegim, jon oʻzbegim.
 `
-},
-
+},  
 {
  title:"O‘zbekiston",
  author:"Abdulla Oripov",
@@ -322,9 +320,7 @@ Olovlarga sachragan,
 Shiroqlarni koʻrgan choʻpon
 Choʻligʻimsan, Vatanim!
 `
-},
-
-{
+},{
  title:"Go‘zal",
  author:"Cho‘lpon",
  text:`Abdulhamid Choʻlpon
@@ -365,9 +361,7 @@ Men suyib... men suyib kimni suyibmen?
 «Men suygʻon suyukli shunchalar goʻzal —
 Oydan-da goʻzaldir, kundan-da goʻzal!»
 `
-},
-
-{
+},{
  title:"Gʼazal",
  author:"Alisher Navoiy",
  text:`Kecha kelgumdur debon ul sarvi gulro‘ kelmadi, Ko‘zlarimg‘a kecha tong otquncha uyqu kelmadi.   Lahza-lahza chiqdim-u, chektim yo‘lida intizor, Keldi jon og‘zimg‘a-yu, ul sho‘xi badxo‘ kelmadi.   Orazidek oydin erkonda gar etti ehtiyot, Ro‘zgorimdek ham o‘lg‘onda qorong‘u kelmadi.   Ul parivash hajridinkim, yig‘ladim devonavor, Kimsa bormukim, anga ko‘rganda kulgu kelmadi.   Ko‘zlaringdin necha su(v) kelgay, deb o‘lturmang meni – Kim bori qon erdi kelgan, bu kecha su(v) kelmadi.   Tolibi sodiq topilmas, yo‘qsa kim qo‘ydi qadam, Yo‘lg‘akim, avvalqadam ma’shuqe o‘tru kelmadi.   Ey Navoiy, boda birla xurram et ko‘nglung uyin, Ne uchunkim, boda kelgan uyga qayg‘u kelmadi
@@ -394,9 +388,7 @@ Itoat et! Agar sendan
 Vatan rozi emas bo‘lsa,
 Yoril, chaqmoqqa aylan sen,
 Yoril! Mayli, tamom o‘lsam!`
-},
-
-{
+},{
  title:"Bahor keldi seni so‘roqlab",
  author:"Zulfiya",
  text:`Salqin saharlarda, bodom gulida,
@@ -467,190 +459,151 @@ Hijroning qalbimda, sozing qo‘limda,
 Hayotni kuylayman, chekinar alam.
 Tunlar tushimdasan, kunduz yodimda,
 Men hayot ekanman, hayotsan sen ham!`
-}
+},
+ 
+{
+    title: "Yurtim shamoli",
+    author: "Abdulla Oripov",
+    text: `
+
+Eskanida yurtimning mayin shamoli,
+Eslatar menga u mangu bahorni.
+Sening dalalaring, sening bog'laring,
+Yuragimga berur ajib bir orom.
+
+Vatan — bu nafas, Vatan — bu hayot,
+Siz bilan butundir har bir koinot.
+Shu yurtning shamoli yuzimni o'psa,
+Baxtdan sarmast bo'lur butun bir vujud.`
+},
+
+{
+    title: "Istiqlol tongi",
+    author: "Abdulla Oripov",
+    text: `
+
+Erkinlik quyoshi porlar yurtimiz uzra,
+Yangi davr boshlandi har bir ko'ngil aro.
+Obod bo'lsin O'zbekiston, gullasin chaman,
+Biz sening sodiq farzandingmiz, jonajon Vatan!`
+},
+
+{
+    title: "Ona tuproq madhi",
+    author: "Abdulla Oripov",
+    text: `
+
+Ona tuproq, har zarra garding menga aziz,
+Sening bag'ringda ulg'aydi orzuimiz.
+Tog'laring viqori, daryolaring shiddati,
+Qalbimizda uyg'otar cheksiz g'urur, qudratni.`
+},
+
+{
+    title: "Oltin vodiy",
+    author: "Abdulla Oripov",
+    text: `
+
+Oltin vodiy, jonajon o'lkam,
+Sening go'zalliging ta'rifga sig'mas.
+Farg'ona, Andijon, Namanganim,
+Sening har bir burching — jannatdan bir nafas.
+
+Sening bag'ring to'la rizq-u baraka,
+Sening xalqing mard va mehmondo'st.
+Shu oltin vodiyning farzandimiz biz,
+Senga fido bo'lsin bu aziz boshimiz.`
+},
+
+{
+    title: "Onajon",
+    author: "Muhammad Yusuf",
+    text: `
+
+Sizni o'ylab g'amlar yutdim, onajon,
+Yuragimni dog'lab o'tdim, onajon.
+Bu dunyoning tashvishlari bitmaydi,
+Sizsiz menga dunyo tatimaydi.
+
+Duolaringiz bo'ldi menga madad,
+Mehringizdir menga cheksiz saodat.
+Sog' bo'ling siz, doimo omon bo'ling,
+Baxtimizga nurlarga to'lib yuring.`
+},
+
+{
+    title: "Koʻrmadim (Gʻazal)",
+    author: "Zahriddin Muhamad Bobur",
+    text: `
+
+Xazon yaprog'i yanglig' gul yuzing hajrida sarg'ardim,
+Ko'rub rahm aylagil, ey lolarux, bu chehrai zardim.
+
+Sen ey gul, qo'ymading sarkashligingni sarvdek hargiz,
+Oyog'ingga tushib bargi xazondek muncha yolbordim.`
+},
 
 ];
 
-// ===================================
-//  ASAR VA PDF FAYLLAR
-// ===================================
+function showPoems(list = poems) {
+    const box = document.getElementById("poemList");
+    box.innerHTML = "";
 
-const books = [
+    document.getElementById("empty").style.display =
+        list.length ? "none" : "block";
 
-{
- title:"5-sinf",
- author:"Matematika",
- pdf:"matematika5.pdf"
-},
+    list.forEach((poem) => {
+        const card = document.createElement("div");
+        card.className = "poem";
 
-{
- title:"5-sinf",
- author:"Tarixdan hikoyalar",
- pdf:"tarix5.pdf"
-},
+        const heading = document.createElement("h3");
+        heading.textContent = "📖 " + poem.title;
 
-{
- title:"5-sinf",
- author:"Onatili",
- pdf:"onatili5.pdf"
-},
+        const author = document.createElement("p");
+        author.textContent = "✍️ " + poem.author;
 
-{
- title:"6-sinf",
- author:"Matematika",
- pdf:"matematika6.pdf"
-},
+        card.append(heading, author);
+        card.onclick = () => openPoem(poem);
 
-{
- title:"6-sinf",
- author:"Ona tili",
- pdf:"onatili6.pdf"
-},
- {
- title:"-sinf",
- author:"",
- pdf:".pdf"
-},
-  {
- title:"-sinf",
- author:"",
- pdf:".pdf"
-},
-  {
- title:"-sinf",
- author:"",
- pdf:".pdf"
-},
-  {
- title:"-sinf",
- author:"",
- pdf:".pdf"
-},
-  {
- title:"-sinf",
- author:"",
- pdf:".pdf"
-},
-  {
- title:"-sinf",
- author:"",
- pdf:".pdf"
-},
- {
- title:"-sinf",
- author:"",
- pdf:".pdf"
-}, 
- {
- title:"-sinf",
- author:"",
- pdf:".pdf"
-},
-
-];
-
-// ===================================
-// BO'LIMLARNI ALMASHTIRISH
-// ===================================
-
-function showSection(id){
- document.querySelectorAll(".section").forEach(s=>{
-  s.classList.remove("active");
- });
- document.getElementById(id).classList.add("active");
+        box.appendChild(card);
+    });
 }
 
-// ===================================
-// SHE'RLARNI CHIQARISH
-// ===================================
+function openPoem(poem) {
+    document.getElementById("reader").style.display = "block";
+    document.getElementById("poemList").style.display = "none";
+    document.getElementById("search").style.display = "none";
+    document.getElementById("empty").style.display = "none";
 
-function renderPoems(){
- const q=document.getElementById("search").value.toLowerCase();
- const grid=document.getElementById("poemGrid");
- grid.innerHTML="";
+    document.getElementById("title").textContent = poem.title;
+    document.getElementById("author").textContent = "✍️ " + poem.author;
+    document.getElementById("poemText").textContent = poem.text;
 
- poems.forEach((p,i)=>{
-  if((p.title+" "+p.author).toLowerCase().includes(q)){
-   grid.innerHTML+=`
-    <div class="card" onclick="openPoem(${i})">
-     <div class="icon">📜</div>
-     <h3>${p.title}</h3>
-     <p>${p.author}</p>
-     <b>O‘qish →</b>
-    </div>
-   `;
-  }
- });
+    document.getElementById("reader").scrollIntoView({
+        behavior: "smooth"
+    });
 }
 
-// ===================================
-// SHE'RNI OCHISH
-// ===================================
-
-function openPoem(i){
- const p=poems[i];
- document.getElementById("poemTitle").textContent=p.title;
- document.getElementById("poemAuthor").textContent=p.author;
- document.getElementById("poemText").textContent=p.text;
- document.getElementById("poemModal").classList.add("show");
+function closePoem() {
+    document.getElementById("reader").style.display = "none";
+    document.getElementById("poemList").style.display = "block";
+    document.getElementById("search").style.display = "block";
+    searchPoems();
 }
 
-function closePoem(){
- document.getElementById("poemModal").classList.remove("show");
+function searchPoems() {
+    const value = document.getElementById("search").value.toLowerCase();
+
+    const filtered = poems.filter(poem =>
+        poem.title.toLowerCase().includes(value) ||
+        poem.author.toLowerCase().includes(value)
+    );
+
+    showPoems(filtered);
 }
 
-// ===================================
-// ASARLARNI CHIQARISH
-// ===================================
-
-function renderBooks(){
- const grid=document.getElementById("bookGrid");
- grid.innerHTML="";
-
- books.forEach((b,i)=>{
-  grid.innerHTML+=`
-   <div class="card" onclick="openPdf(${i})">
-    <div class="icon">📕</div>
-    <h3>${b.title}</h3>
-    <p>${b.author}</p>
-    <b>PDFni o‘qish →</b>
-   </div>
-  `;
- });
-}
-
-// ===================================
-// PDF OCHISH
-// ===================================
-
-function openPdf(i){
- const b=books[i];
-
- document.getElementById("pdfTitle").textContent=b.title;
- document.getElementById("pdfFrame").src=b.pdf;
- document.getElementById("pdfModal").classList.add("show");
-}
-
-function closePdf(){
- document.getElementById("pdfModal").classList.remove("show");
- document.getElementById("pdfFrame").src="";
-}
-
-// ===================================
-// QIDIRUV
-// ===================================
-
-document.getElementById("search").addEventListener("input",renderPoems);
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape"){
-  closePoem();
-  closePdf();
- }
-});
-
-renderPoems();
-renderBooks();
-
+showPoems();
 </script>
+
 </body>
 </html>

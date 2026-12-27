@@ -182,11 +182,11 @@ nav {
 }
 
 .game-art {
-  height: 145px;
+  height: 190px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 65px;
+  font-size: 75px;
 }
 
 .purple { background: linear-gradient(135deg,#eee5ff,#d8c5ff); }
@@ -197,31 +197,32 @@ nav {
 .yellow { background: linear-gradient(135deg,#fff8d9,#ffe99a); }
 
 .game-content {
-  padding: 20px;
+  padding: 25px 28px 30px;
 }
 
 .game-content h3 {
-  font-size: 19px;
-  margin-bottom: 10px;
+  font-size: 25px;
+  margin-bottom: 18px;
 }
 
 .game-content p {
   color: var(--muted);
-  font-size: 14px;
-  line-height: 1.5;
-  min-height: 42px;
+  font-size: 17px;
+  line-height: 1.6;
+  min-height: 54px;
 }
 
 .play-btn {
+  display: block;
   width: 100%;
-  margin-top: 17px;
-  padding: 12px;
+  margin-top: 22px;
+  padding: 16px;
   border: none;
-  border-radius: 11px;
+  border-radius: 16px;
   background: linear-gradient(120deg,#3657df,#8062ed);
   color: white;
   font-weight: bold;
-  font-size: 15px;
+  font-size: 19px;
   cursor: pointer;
 }
 
@@ -301,7 +302,8 @@ nav {
 
   <div class="games" id="gamesList">
 
-    <div class="game-card" data-name="matematika o‘yini">
+    <!-- 1. MATEMATIKA -->
+    <div class="game-card" data-name="matematika matematika o‘yini">
       <div class="game-art purple">🧮</div>
       <div class="game-content">
         <h3>Matematika o‘yini</h3>
@@ -310,7 +312,8 @@ nav {
       </div>
     </div>
 
-    <div class="game-card" data-name="ona tili o‘yini">
+    <!-- 2. ONA TILI -->
+    <div class="game-card" data-name="ona tili ona tili o‘yini">
       <div class="game-art orange">📚</div>
       <div class="game-content">
         <h3>Ona tili o‘yini</h3>
@@ -319,7 +322,8 @@ nav {
       </div>
     </div>
 
-    <div class="game-card" data-name="ingliz tili o‘yini">
+    <!-- 3. INGLIZ TILI -->
+    <div class="game-card" data-name="ingliz tili ingliz tili o‘yini">
       <div class="game-art blue">🔤</div>
       <div class="game-content">
         <h3>Ingliz tili o‘yini</h3>
@@ -328,6 +332,7 @@ nav {
       </div>
     </div>
 
+    <!-- 4. SHASHKA -->
     <div class="game-card" data-name="shashka">
       <div class="game-art pink">⚫</div>
       <div class="game-content">
@@ -337,7 +342,8 @@ nav {
       </div>
     </div>
 
-    <div class="game-card" data-name="tabiiy fanlar">
+    <!-- 5. TABIIY FANLAR -->
+    <div class="game-card" data-name="tabiiy fanlar biologiya fizika kimyo">
       <div class="game-art green">🔬</div>
       <div class="game-content">
         <h3>Tabiiy fanlar</h3>
@@ -346,12 +352,63 @@ nav {
       </div>
     </div>
 
-    <div class="game-card" data-name="informatika">
+    <!-- 6. INFORMATIKA -->
+    <div class="game-card" data-name="informatika dasturlash">
       <div class="game-art yellow">💻</div>
       <div class="game-content">
         <h3>Informatika</h3>
         <p>Kompyuter, dasturlash va axborot texnologiyalari bo‘yicha bilimingizni sinang.</p>
         <button class="play-btn" onclick="openGame('informatika.html')">O‘yinga kirish</button>
+      </div>
+    </div>
+
+    <!-- 7. X VA O -->
+    <div class="game-card" data-name="x va o xo">
+      <div class="game-art pink">❌⭕</div>
+      <div class="game-content">
+        <h3>X va O</h3>
+        <p>Navbat bilan X va O qo‘yib, birinchi bo‘lib uchta belgini bir qatorga joylashtiring!</p>
+        <button class="play-btn" onclick="openGame('xo.html')">O‘yinga kirish</button>
+      </div>
+    </div>
+
+    <!-- 8. TOSH QAYCHI QOG‘OZ -->
+    <div class="game-card" data-name="tosh qaychi qog‘oz">
+      <div class="game-art orange">✊✌️✋</div>
+      <div class="game-content">
+        <h3>Tosh, qaychi, qog‘oz</h3>
+        <p>Do‘sting bilan bellash, tanlovingni qil va g‘olib bo‘lishga harakat qil!</p>
+        <button class="play-btn" onclick="openGame('tosh.html')">O‘yinga kirish</button>
+      </div>
+    </div>
+
+    <!-- 9. XOTIRA -->
+    <div class="game-card" data-name="xotira xotirani sinash">
+      <div class="game-art blue">🧠</div>
+      <div class="game-content">
+        <h3>Xotirani sinash</h3>
+        <p>Bir xil rasmlarni toping. Kim ko‘proq juftlik yig‘sa, o‘sha g‘olib!</p>
+        <button class="play-btn" onclick="openGame('xotira.html')">O‘yinga kirish</button>
+      </div>
+    </div>
+
+    <!-- 10. TO‘RTLIK -->
+    <div class="game-card" data-name="to‘rtlikni ter to‘rtlik">
+      <div class="game-art green">🔴🟡</div>
+      <div class="game-content">
+        <h3>To‘rtlikni ter</h3>
+        <p>Navbat bilan donalarni joylashtiring. Kim birinchi bo‘lib to‘rttasini tizsa, yutadi!</p>
+        <button class="play-btn" onclick="openGame('4lik.html')">O‘yinga kirish</button>
+      </div>
+    </div>
+
+    <!-- 11. SO‘ZNI TOP -->
+    <div class="game-card" data-name="so‘zni top soz top so‘z top">
+      <div class="game-art purple">🔤</div>
+      <div class="game-content">
+        <h3>So‘zni top</h3>
+        <p>Aralash harflardan yashiringan so‘zlarni toping va chaqqonligingizni sinang!</p>
+        <button class="play-btn" onclick="openGame('soz.html')">O‘yinga kirish</button>
       </div>
     </div>
 
@@ -384,10 +441,11 @@ function searchGames() {
   let found = 0;
 
   cards.forEach(card => {
-    const name = card.dataset.name.toLowerCase();
+    const name = (card.dataset.name || "").toLowerCase();
     const visible = name.includes(value);
 
     card.style.display = visible ? "" : "none";
+
     if (visible) found++;
   });
 

@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To‘rtlikni ter</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:18px;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#172554,#164e63);
+ color:white;min-height:100vh
+}
+.container{max-width:480px;margin:auto}
+.back{
+ display:inline-block;color:white;text-decoration:none;
+ background:#ffffff20;padding:11px 16px;border-radius:12px;
+ margin-bottom:18px
+}
+h1{text-align:center;font-size:28px}
+.sub{text-align:center;color:#bae6fd}
+.score{display:flex;gap:12px;margin:22px 0}
+.player{
+ flex:1;text-align:center;background:#ffffff18;
+ padding:14px;border-radius:15px
+}
+.player strong{display:block;font-size:25px;margin-top:7px}
+.card{
+ background:#ffffff15;border:1px solid #ffffff25;
+ padding:16px;border-radius:20px;text-align:center
+}
+#turn{font-size:20px;margin:8px}
+.board{
+ display:grid;grid-template-columns:repeat(7,1fr);
+ gap:5px;background:#2563eb;padding:8px;
+ border-radius:14px;margin:18px auto;
+}
+.cell{
+ aspect-ratio:1;border:0;border-radius:50%;
+ background:#dbeafe;cursor:pointer;
+ display:flex;align-items:center;justify-content:center;
+ font-size:clamp(20px,6vw,29px);
+ padding:0;
+}
+.cell.red{background:#ef4444}
+.cell.yellow{background:#facc15}
+.cell.win{outline:4px solid white}
+button{font-family:inherit}
+.action{
+ border:0;border-radius:12px;padding:13px 18px;
+ background:#a5f3fc;color:#083344;
+ font-size:15px;font-weight:bold;margin:6px;cursor:pointer
+}
+#message{min-height:26px;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="container">
+
+<a class="back" href="oyinlar.html">← Orqaga</a>
+<h1>🔴 To‘rtlikni ter</h1>
+<p class="sub">4 ta belgini bir qatorga joylashtir!</p>
+
+<div class="score">
+ <div class="player">1-o‘yinchi 🔴<strong id="s1">0</strong></div>
+ <div class="player">2-o‘yinchi 🟡<strong id="s2">0</strong></div>
+</div>
+
+<div class="card">
+ <h2 id="turn">1-o‘yinchi navbati 🔴</h2>
+ <div class="board" id="board"></div>
+ <p id="message">Ustunni tanlab belgini joylashtiring.</p>
+ <button class="action" onclick="newGame()">Yangi o‘yin</button>
+ <button class="action" onclick="resetAll()">Hisobni tozalash</button>
+</div>
+
+</div>
+
+<script>
+const ROWS=6;
+const COLS=7;
+
+let board=[];
+let player=1;
+let scores=[0,0];
+let gameOver=false;
+
+function createBoard(){
+ board=Array.from({length:ROWS},()=>Array(COLS).fill(0));
+ render();
+}
+
+function render(){
+ const el=document.getElementById("board");
+ el.innerHTML="";
+
+ for(let r=0;r<ROWS;r++){
+  for(let c=0;c<COLS;c++){
+   const cell=document.createElement("button");
+   cell.className="cell";
+   cell.dataset.row=r;
+   cell.dataset.col=c;
+
+   if(board[r][c]===1){
+    cell.classList.add("red");
+    cell.textContent="●";
+   }else if(board[r][c]===2){
+    cell.classList.add("yellow");
+    cell.textContent="●";
+   }
+
+   cell.onclick=()=>drop(c);
+   el.appendChild(cell);
+  }
+ }
+
+ document.getElementById("turn").textContent=
+  gameOver?"O‘yin tugadi!":
+  player===1?"1-o‘yinchi navbati 🔴":"2-o‘yinchi navbati 🟡";
+}
+
+function drop(col){
+ if(gameOver)return;
+
+ let row=-1;
+
+ for(let r=ROWS-1;r>=0;r--){
+  if(board[r][col]===0){
+   row=r;
+   break;
+  }
+ }
+
+ if(row===-1)return;
+
+ board[row][col]=player;
+
+ if(checkWin(row,col)){
+  gameOver=true;
+  scores[player-1]++;
+  document.getElementById("s1").textContent=scores[0];
+  document.getElementById("s2").textContent=scores[1];
+  document.getElementById("message").textContent=
+   "🏆 "+player+"-o‘yinchi g‘olib!";
+ }else if(board.flat().every(x=>x!==0)){
+  gameOver=true;
+  document.getElementById("message").textContent="Durrang! 🤝";
+ }else{
+  player=player===1?2:1;
+  document.getElementById("message").textContent=
+   "Belgini joylashtiring.";
+ }
+
+ render();
+}
+
+function checkWin(row,col){
+ const directions=[
+  [0,1],[1,0],[1,1],[1,-1]
+ ];
+
+ for(const [dr,dc] of directions){
+  let count=1;
+  let cells=[[row,col]];
+
+  for(const sign of [1,-1]){
+   let r=row+dr*sign;
+   let c=col+dc*sign;
+
+   while(
+    r>=0&&r<ROWS&&c>=0&&c<COLS&&
+    board[r][c]===player
+   ){
+    count++;
+    cells.push([r,c]);
+    r+=dr*sign;
+    c+=dc*sign;
+   }
+  }
+
+  if(count>=4){
+   highlight(cells);
+   return true;
+  }
+ }
+ return false;
+}
+
+function highlight(cells){
+ setTimeout(()=>{
+  document.querySelectorAll(".cell").forEach(cell=>{
+   const r=Number(cell.dataset.row);
+   const c=Number(cell.dataset.col);
+
+   if(cells.some(([a,b])=>a===r&&b===c)){
+    cell.classList.add("win");
+   }
+  });
+ },50);
+}
+
+function newGame(){
+ player=1;
+ gameOver=false;
+ document.getElementById("message").textContent=
+  "Ustunni tanlab belgini joylashtiring.";
+ createBoard();
+}
+
+function resetAll(){
+ scores=[0,0];
+ document.getElementById("s1").textContent=0;
+ document.getElementById("s2").textContent=0;
+ newGame();
+}
+
+createBoard();
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tosh, qaychi, qog‘oz</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#111827,#312e81);
+ color:white;min-height:100vh;padding:18px;
+}
+.container{max-width:480px;margin:auto}
+.back{
+ display:inline-block;color:white;text-decoration:none;
+ background:#ffffff20;padding:11px 16px;border-radius:12px;
+ margin-bottom:20px
+}
+h1{text-align:center;font-size:27px}
+.subtitle{text-align:center;color:#c7d2fe}
+.score{
+ display:flex;gap:12px;margin:25px 0
+}
+.player{
+ flex:1;text-align:center;background:#ffffff15;
+ padding:16px;border-radius:17px
+}
+.player strong{display:block;font-size:22px;margin-top:8px}
+.card{
+ background:#ffffff12;border:1px solid #ffffff25;
+ border-radius:20px;padding:20px;margin-top:16px;text-align:center
+}
+h2{font-size:20px}
+.choices{display:flex;justify-content:center;gap:12px;margin:20px 0}
+.choice{
+ width:85px;height:85px;border:0;border-radius:18px;
+ background:#ffffff20;color:white;font-size:38px;cursor:pointer
+}
+.choice:disabled{opacity:.5}
+button{cursor:pointer}
+.main-btn{
+ border:0;border-radius:12px;padding:13px 20px;
+ background:#a78bfa;color:#17102f;font-weight:bold;
+ font-size:16px;margin:7px
+}
+.status{font-size:18px;font-weight:bold;min-height:28px}
+.result{font-size:20px;color:#c4b5fd;font-weight:bold}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="container">
+
+<a class="back" href="oyinlar.html">← Orqaga</a>
+
+<h1>✊ Tosh, qaychi, qog‘oz</h1>
+<p class="subtitle">Ikki kishi bitta telefonda o‘ynaydi!</p>
+
+<div class="score">
+ <div class="player">
+  <div>1-o‘yinchi</div>
+  <strong id="score1">0</strong>
+ </div>
+ <div class="player">
+  <div>2-o‘yinchi</div>
+  <strong id="score2">0</strong>
+ </div>
+</div>
+
+<div class="card" id="game">
+ <h2 id="turn">1-o‘yinchi tanlasin</h2>
+ <p class="subtitle" id="instruction">Tanlovingizni belgilang</p>
+
+ <div class="choices">
+  <button class="choice" onclick="choose('tosh')">✊</button>
+  <button class="choice" onclick="choose('qaychi')">✌️</button>
+  <button class="choice" onclick="choose('qogoz')">✋</button>
+ </div>
+
+ <div class="status" id="status"></div>
+ <div class="result" id="result"></div>
+ <button class="main-btn hidden" id="next" onclick="nextRound()">Keyingi raund</button>
+</div>
+
+<div class="card">
+ <button class="main-btn" onclick="restart()">Qayta boshlash</button>
+ <button class="main-btn" onclick="clearScore()">Hisobni tozalash</button>
+</div>
+
+</div>
+
+<script>
+let choices = [];
+let score1 = 0;
+let score2 = 0;
+let round = 1;
+
+const names = {
+ tosh:"✊ Tosh",
+ qaychi:"✌️ Qaychi",
+ qogoz:"✋ Qog‘oz"
+};
+
+function choose(value){
+ choices.push(value);
+
+ if(round === 1){
+  round = 2;
+  document.getElementById("turn").textContent = "2-o‘yinchi tanlasin";
+  document.getElementById("instruction").textContent =
+   "1-o‘yinchi tanladi. Endi telefonni 2-o‘yinchiga bering.";
+  document.querySelectorAll(".choice").forEach(b=>b.disabled=true);
+
+  setTimeout(()=>{
+   document.querySelectorAll(".choice").forEach(b=>b.disabled=false);
+   document.getElementById("instruction").textContent =
+    "Endi o‘z tanlovingizni belgilang";
+  },1200);
+ }else{
+  showResult();
+ }
+}
+
+function showResult(){
+ const a = choices[0];
+ const b = choices[1];
+
+ document.querySelectorAll(".choice").forEach(btn=>btn.disabled=true);
+
+ let message = "";
+
+ if(a === b){
+  message = "Durrang!";
+ }else if(
+  (a==="tosh" && b==="qaychi") ||
+  (a==="qaychi" && b==="qogoz") ||
+  (a==="qogoz" && b==="tosh")
+ ){
+  message = "1-o‘yinchi g‘olib!";
+  score1++;
+ }else{
+  message = "2-o‘yinchi g‘olib!";
+  score2++;
+ }
+
+ document.getElementById("score1").textContent=score1;
+ document.getElementById("score2").textContent=score2;
+ document.getElementById("turn").textContent="Natija";
+ document.getElementById("instruction").textContent="Ikkala o‘yinchi tanlovi:";
+ document.getElementById("status").textContent=
+  "1-o‘yinchi: "+names[a]+" | 2-o‘yinchi: "+names[b];
+ document.getElementById("result").textContent=message;
+ document.getElementById("next").classList.remove("hidden");
+}
+
+function nextRound(){
+ choices=[];
+ round=1;
+
+ document.getElementById("turn").textContent="1-o‘yinchi tanlasin";
+ document.getElementById("instruction").textContent="Tanlovingizni belgilang";
+ document.getElementById("status").textContent="";
+ document.getElementById("result").textContent="";
+ document.getElementById("next").classList.add("hidden");
+
+ document.querySelectorAll(".choice").forEach(btn=>btn.disabled=false);
+}
+
+function restart(){
+ score1=0;
+ score2=0;
+ document.getElementById("score1").textContent=0;
+ document.getElementById("score2").textContent=0;
+ nextRound();
+}
+
+function clearScore(){
+ restart();
+}
+</script>
+</body>
+</html>
