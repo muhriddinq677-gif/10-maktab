@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9-A sinf dars jadvali</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ font-family:Arial,sans-serif;
+ background:#101827;
+ color:white;
+ min-height:100vh;
+}
+
+header{
+ background:linear-gradient(135deg,#4935bd,#7659e8);
+ padding:28px 15px;
+ text-align:center;
+ border-radius:0 0 25px 25px;
+}
+
+header h1{font-size:27px;margin-bottom:8px}
+header p{color:#e0dcff;font-size:14px}
+
+.container{
+ max-width:850px;
+ margin:auto;
+ padding:20px 15px;
+}
+
+.back-btn{
+ display:inline-block;
+ text-decoration:none;
+ color:white;
+ background:#29354a;
+ border:1px solid #46536a;
+ padding:12px 17px;
+ border-radius:11px;
+ margin-bottom:20px;
+ font-size:14px;
+}
+
+.day-buttons{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin-bottom:22px;
+}
+
+.day-btn{
+ background:#252f42;
+ border:1px solid #39465c;
+ color:white;
+ border-radius:12px;
+ padding:14px 5px;
+ font-size:14px;
+ cursor:pointer;
+}
+
+.day-btn.active{
+ background:#7058df;
+ border-color:#927fff;
+}
+
+.day-title{font-size:22px;margin-bottom:6px}
+.day-info{color:#aab6ca;font-size:13px;margin-bottom:18px}
+
+.lesson{
+ background:#252f42;
+ border:1px solid #344258;
+ padding:18px;
+ border-radius:16px;
+ margin-bottom:13px;
+ display:flex;
+ align-items:center;
+ gap:14px;
+}
+
+.number{
+ min-width:39px;
+ height:39px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#5141a9;
+ border-radius:11px;
+ font-weight:bold;
+}
+
+.lesson-content{flex:1}
+.lesson h3{font-size:16px;margin-bottom:8px}
+.time{color:#aebbd0;font-size:14px}
+
+.clock{
+ font-size:20px;
+ color:#8d7bff;
+}
+
+.finish{
+ background:#1c3b35;
+ border:1px solid #286b54;
+ color:#8be4bd;
+ padding:16px;
+ text-align:center;
+ border-radius:13px;
+ margin-top:18px;
+ font-weight:bold;
+}
+
+footer{
+ text-align:center;
+ color:#77849b;
+ padding:25px;
+ font-size:13px;
+}
+
+@media(max-width:400px){
+ .day-btn{font-size:12px;padding:12px 3px}
+ .lesson{padding:15px}
+ .lesson h3{font-size:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>📚 9-«A» sinf</h1>
+ <p>Haftalik dars jadvali</p>
+</header>
+
+<div class="container">
+
+<a href="index.html" class="back-btn">⬅ Asosiy sahifaga qaytish</a>
+
+<div class="day-buttons">
+ <button class="day-btn active" onclick="showDay(0)">Dushanba</button>
+ <button class="day-btn" onclick="showDay(1)">Seshanba</button>
+ <button class="day-btn" onclick="showDay(2)">Chorshanba</button>
+ <button class="day-btn" onclick="showDay(3)">Payshanba</button>
+ <button class="day-btn" onclick="showDay(4)">Juma</button>
+ <button class="day-btn" onclick="showDay(5)">Shanba</button>
+</div>
+
+<div id="schedule"></div>
+
+</div>
+
+<footer>
+ 9-«A» sinf dars jadvali
+</footer>
+
+<script>
+
+const days=[
+{
+ name:"Dushanba",
+ lessons:[
+  ["Kelajak soati","8:00–8:45"],
+  ["Ona tili","8:50–9:35"],
+  ["Algebra","9:40–10:25"],
+  ["Chizmachilik","10:35–11:20"],
+  ["Biologiya","11:25–12:10"],
+  ["Kimyo","12:15–13:00"]
+ ]
+},
+{
+ name:"Seshanba",
+ lessons:[
+  ["Algebra","8:00–8:45"],
+  ["O‘zbekiston tarixi","8:50–9:35"],
+  ["Kimyo","9:40–10:25"],
+  ["Informatika va axbor","10:35–11:20"],
+  ["Ingliz tili","11:25–12:10"],
+  ["Jismoniy madaniyat","12:15–13:00"]
+ ]
+},
+{
+ name:"Chorshanba",
+ lessons:[
+  ["Ona tili","8:00–8:45"],
+  ["Rus tili (n)","8:50–9:35"],
+  ["Algebra","9:40–10:25"],
+  ["Ingliz tili","10:35–11:20"],
+  ["Texnologiya","11:25–12:10"]
+ ]
+},
+{
+ name:"Payshanba",
+ lessons:[
+  ["Ona tili","8:00–8:45"],
+  ["Rus tili (n)","8:50–9:35"],
+  ["Biologiya","9:40–10:25"],
+  ["Fizika","10:35–11:20"],
+  ["O‘zbekiston tarixi","11:25–12:10"],
+  ["Geografiya","12:15–13:00"]
+ ]
+},
+{
+ name:"Juma",
+ lessons:[
+  ["Adabiyot","8:00–8:45"],
+  ["Jahon tarixi","8:50–9:35"],
+  ["Tarbiya","9:40–10:25"],
+  ["Geometriya","10:35–11:20"],
+  ["Fizika","11:25–12:10"],
+  ["Jismoniy madaniyat","12:15–13:00"]
+ ]
+},
+{
+ name:"Shanba",
+ lessons:[
+  ["Adabiyot","8:00–8:45"],
+  ["Informatika va axbor","8:50–9:35"],
+  ["Davlat va huquq asos","9:40–10:25"],
+  ["Geometriya","10:35–11:20"],
+  ["Ingliz tili","11:25–12:10"],
+  ["Iqtisodiy bilim asos","12:15–13:00"]
+ ]
+}
+];
+
+function showDay(index){
+
+ document.querySelectorAll(".day-btn").forEach((btn,i)=>{
+  btn.classList.toggle("active",i===index);
+ });
+
+ const day=days[index];
+
+ let html=`
+  <h2 class="day-title">${day.name}</h2>
+  <p class="day-info">9-«A» sinf • ${day.lessons.length} ta dars</p>
+ `;
+
+ day.lessons.forEach((lesson,i)=>{
+  html+=`
+   <div class="lesson">
+    <div class="number">${i+1}</div>
+    <div class="lesson-content">
+     <h3>${lesson[0]}</h3>
+     <div class="time">${lesson[1]}</div>
+    </div>
+    <div class="clock">›</div>
+   </div>
+  `;
+ });
+
+ html+=`
+  <div class="finish">
+   <span>✓</span> Darslar ${day.lessons[day.lessons.length-1][1].split("–")[1]} da tugaydi
+  </div>
+ `;
+
+ document.getElementById("schedule").innerHTML=html;
+}
+
+showDay(0);
+
+</script>
+</body>
+</html>
