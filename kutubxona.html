@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elektron kutubxona</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f2f3fb;
+ color:#252542;
+}
+header{
+ background:linear-gradient(135deg,#382b91,#8069ee);
+ color:white;
+ text-align:center;
+ padding:30px 15px;
+}
+header h1{margin:0 0 8px}
+nav{
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:20px;
+}
+nav button{
+ border:0;
+ padding:12px 20px;
+ border-radius:10px;
+ background:white;
+ color:#4939a5;
+ font-weight:bold;
+ cursor:pointer;
+}
+.container{max-width:1100px;margin:auto;padding:20px}
+.section{display:none}
+.section.active{display:block}
+h2{color:#4939a5}
+.search{
+ width:100%;
+ padding:14px;
+ border:1px solid #ddd;
+ border-radius:12px;
+ font-size:16px;
+ margin:10px 0 20px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+ gap:15px;
+}
+.card{
+ background:white;
+ padding:20px;
+ border-radius:15px;
+ box-shadow:0 4px 15px #00000010;
+ cursor:pointer;
+ border:2px solid transparent;
+}
+.card:hover{border-color:#7965e8}
+.icon{font-size:38px}
+.card h3{font-size:17px;margin:10px 0}
+.card p{font-size:13px;color:#777}
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000a;
+ z-index:10;
+ padding:12px;
+ overflow:auto;
+}
+.modal.show{display:block}
+.paper{
+ max-width:750px;
+ margin:20px auto;
+ padding:25px;
+ background:#fffdf7;
+ border-radius:15px;
+ min-height:300px;
+}
+.paper h2{text-align:center}
+.author{text-align:center;color:#806b49}
+.poem{
+ white-space:pre-wrap;
+ text-align:center;
+ font-family:Georgia,serif;
+ font-size:19px;
+ line-height:2;
+ margin-top:25px;
+}
+.close{
+ background:#4939a5;
+ color:white;
+ border:0;
+ padding:11px 18px;
+ border-radius:9px;
+ cursor:pointer;
+}
+.pdfbox{
+ max-width:1000px;
+ margin:15px auto;
+ background:white;
+ padding:12px;
+ border-radius:12px;
+}
+iframe{
+ width:100%;
+ height:78vh;
+ border:0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>📚 Elektron kutubxona</h1>
+ <p>She’rlar va adabiy asarlar</p>
+ <nav>
+  <button onclick="showSection('poems')">📜 She’rlar</button>
+  <button onclick="showSection('books')">📖 Kitoblar</button>
+  <button><a class="tile green" href="index.html">«ortga</a>
+ </button>
+ </nav>
+</header>
+
+<div class="container">
+
+<section id="poems" class="section active">
+ <h2>📜 Madhiya va sheʼrlar</h2>
+ <input class="search" id="search" placeholder="She’r yoki muallifni qidirish...">
+ <div class="grid" id="poemGrid"></div>
+</section>
+
+<section id="books" class="section">
+ <h2>📚 Koʻplab kitoblar va Darsliklar</h2>
+ <div class="grid" id="bookGrid"></div>
+</section>
+
+</div>
+
+<div class="modal" id="poemModal">
+ <div class="paper">
+  <button class="close" onclick="closePoem()">⬅ Orqaga</button>
+  <h2 id="poemTitle"></h2>
+  <div class="author" id="poemAuthor"></div>
+  <div class="poem" id="poemText"></div>
+ </div>
+</div>
+
+<div class="modal" id="pdfModal">
+ <div class="pdfbox">
+  <button class="close" onclick="closePdf()">✕ Yopish</button>
+  <h3 id="pdfTitle"></h3>
+  <iframe id="pdfFrame"></iframe>
+ </div>
+</div>
+
+<script>
+
+// ===================================
+// 10 TA SHE'R
+// MATNLARNI O'ZING QO'SHASAN
+// ===================================
+
+const poems = [
+
+{
+ title:"O‘zbekiston Respublikasi Davlat madhiyasi",
+ author:"Abdulla Oripov",
+ text:`
+Mutal Burhonov musiqasi, Abdulla Oripov soʻzi
+
+Serquyosh, hur oʻlkam, elga baxt, najot,
+Sen oʻzing doʻstlarga yoʻldosh, mehribon!
+Yashnagay to abad ilmu fan, ijod,
+Shuhrating porlasin toki bor jahon!
+
+Naqorat:
+Oltin bu vodiylar — jon Oʻzbekiston,
+Ajdodlar mardona ruhi senga yor!
+Ulugʻ xalq qudrati joʻsh urgan zamon,
+Olamni mahliyo aylagan diyor!
+
+Bagʻri keng oʻzbekning oʻchmas iymoni,
+Erkin, yosh avlodlar senga zoʻr qanot!
+Istiqlol mashʼali, tinchlik posboni,
+Haqsevar, ona yurt, mangu boʻl obod!
+
+Naqorat:
+Oltin bu vodiylar — jon Oʻzbekiston,
+Ajdodlar mardona ruhi senga yor!
+Ulugʻ xalq qudrati joʻsh urgan zamon,
+Olamni mahliyo aylagan diyor!
+`
+},
+
+{
+ title:"Bobur g‘azallari",
+ author:"Zahiriddin Muhammad Bobur",
+ text:`Zahiriddin Muhammad Bobur
+Ruboiy
+
+Har kimki vafo qilsa, vafo topqusidur,
+Har kimki jafo qilsa, jafo topqusidur.
+Yaxshi kishi koʻrmagay yomonligʻ hargiz,
+Har kimki yomon boʻlsa, jazo topqusidur.
+`
+},
+
+{
+ title:"O‘zbegim",
+ author:"Erkin Vohidov",
+ text:`Erkin Vohidov
+"Oʻzbegim" qasidasi (parcha)
+
+Tarixingdir ming asrlar
+Ichra pinhon, oʻzbegim,
+Senga tengdosh Pomiru
+Oqsoch Tiyonshon, oʻzbegim.
+
+Soʻylasin Afrosiyobu
+Soʻylasin Oʻrxun xati,
+Koʻhna tarix shodasida
+Bitta marjon, oʻzbegim.
+
+Al-Beruniy, Al-Xorazmiy,
+Al-Forob avlodidan,
+Asli nasli balki Oʻzluq,
+Balki Tarxon, oʻzbegim.
+
+...
+
+Men Vatanni bogʻ deb aytsam,
+Sensan unda bitta gul,
+Men Vatanni koʻz deb aytsam,
+Bitta mujgon, oʻzbegim.
+
+Faxr etarman, ona xalqim,
+Koʻkragimni togʻ qilib,
+Koʻkragida togʻ koʻtargan
+Tanti dehqon, oʻzbegim.
+
+Bu qasidam senga, xalqim,
+Oq sutu tuz hurmati,
+Erkin oʻgʻlingman, qabul et,
+Oʻzbegim, jon oʻzbegim.
+`
+},
+
+{
+ title:"O‘zbekiston",
+ author:"Abdulla Oripov",
+ text:`Abdulla Oripov
+"Oʻzbekiston" qasidasi (1-band)
+
+Yurtim, senga sheʼr bitdim bu kun,
+Qiyosingni topmadim aslo.
+Shoirlar bor, oʻz yurtin butun —
+Olam aro atagan tanho.
+Ular sheʼri uchdi koʻp yiroq,
+Qanotida kumush diyori.
+Bir oʻlka bor dunyoda, biroq
+Bitilmagan dostondir bori:
+Faqat ojiz qalamim manim,
+Oʻzbekiston, Vatanim manim.
+`
+},
+
+{
+ title:"Vatanim",
+ author:"Muhammad Yusuf",
+ text:`Muhammad Yusuf
+"Vatanim" (parcha)
+
+Men dunyoni nima qildim,
+Oʻzing yorugʻ jahonim,
+Oʻzim xoqon,
+Oʻzim sulton,
+Sen taxti Sulaymonim,
+Yolgʻizim,
+Yagonam deymi,
+Topingan koshonam deymi,
+Oʻzing mening ulugʻlardan
+Ulugʻimsan, Vatanim!
+
+Shodon kunim gul otgan sen,
+Chechak otgan izimga,
+Nolon kunim yupatgan sen,
+Yuzing bosib yuzimga.
+Singlim deymi,
+Onam deymi,
+Hamdardu hamxonam deymi,
+Oftobdan ham oʻzing mehri —
+Iligʻimsan, Vatanim!
+
+...
+
+Sen Mashrabsan,
+Xalqda tumor,
+Balxda dorga osilgan,
+Navoiysan, shoh yonida
+Faqirni duo qilgan.
+Yassaviysan, meniki deb,
+Koʻringan daʼvo qilgan,
+Ming bir yogʻi ochilmagan
+Qoʻrigʻimsan, Vatanim!
+
+Sen Xoʻjandsan,
+Chingizlarga
+Darbozasin ochmagan,
+Temur Malik orqasidan
+Sirdaryoga sakragan,
+Muqannasan qorachigʻi
+Olovlarga sachragan,
+Shiroqlarni koʻrgan choʻpon
+Choʻligʻimsan, Vatanim!
+`
+},
+
+{
+ title:"Go‘zal",
+ author:"Cho‘lpon",
+ text:`Abdulhamid Choʻlpon
+"Goʻzal"
+
+Qorongʻu kechada koʻkka koʻz tikib,
+Eng yorugʻ yulduzdan seni soʻraymen.
+Ul yulduz uyalib, boshini egib,
+Aytadur: «Men uni tushda koʻramen.
+Tushimda koʻramen — shunchalar goʻzal,
+Bizdan-da goʻzaldir, oydan-da goʻzal!»
+
+Koʻzimni olamen oy chiqqan yoqqa,
+Boshlaymen oydan-da seni soʻrmoqqa.
+Ul-da bir qoʻzgʻalib, qizil yanoqqa
+Ogʻrinib, tushadur soʻzlab bermoqqa:
+«Uni men tushimda koʻrdim, shul goʻzal,
+Bizdan-da goʻzaldir, kundan-da goʻzal!»
+
+Erta tong shamoli sochlarin yoyib,
+Yonimdan oʻtganda soʻrab koʻramen.
+U-da bir tebranib, oʻzidan toyib,
+Boshlaydur oʻzini tushunib-anglab:
+«Men uni koʻrganman — tushimda, goʻzal,
+Bizdan-da goʻzaldir, guldan-da goʻzal!»
+
+Ul ketkach, kun chiqar yorugʻliq sochib,
+Undan-da soʻraymen sening toʻgʻringda,
+Ul-da oʻz oʻtidan bekinib, qochib,
+Aytadur: «Bir koʻrdim, tushdamas, oʻngda,
+Men oʻngda koʻrganda shunchalar goʻzal,
+Bizdan-da goʻzaldir, kundan-da goʻzal!»
+
+Men yoʻqsil ne boʻlib uni suyibmen?!
+Uning-chun yonibmen, yonib-kuyibmen!
+Boshimni zoʻr ishqa berib qoʻyibmen!
+Men suyib... men suyib kimni suyibmen?
+«Men suygʻon suyukli shunchalar goʻzal —
+Oydan-da goʻzaldir, kundan-da goʻzal!»
+`
+},
+
+{
+ title:"Gʼazal",
+ author:"Alisher Navoiy",
+ text:`Kecha kelgumdur debon ul sarvi gulro‘ kelmadi, Ko‘zlarimg‘a kecha tong otquncha uyqu kelmadi.   Lahza-lahza chiqdim-u, chektim yo‘lida intizor, Keldi jon og‘zimg‘a-yu, ul sho‘xi badxo‘ kelmadi.   Orazidek oydin erkonda gar etti ehtiyot, Ro‘zgorimdek ham o‘lg‘onda qorong‘u kelmadi.   Ul parivash hajridinkim, yig‘ladim devonavor, Kimsa bormukim, anga ko‘rganda kulgu kelmadi.   Ko‘zlaringdin necha su(v) kelgay, deb o‘lturmang meni – Kim bori qon erdi kelgan, bu kecha su(v) kelmadi.   Tolibi sodiq topilmas, yo‘qsa kim qo‘ydi qadam, Yo‘lg‘akim, avvalqadam ma’shuqe o‘tru kelmadi.   Ey Navoiy, boda birla xurram et ko‘nglung uyin, Ne uchunkim, boda kelgan uyga qayg‘u kelmadi
+
+`
+},
+
+{
+ title:"Yurak",
+ author:"Usmon Nosir",
+ text:`Yurak, sensan mening sozim,
+Tilimni nayga jo‘r etding.
+Ko‘zimga oyni berkitding,
+Yurak, sensan ishqibozim.
+Senga tor keldi bu ko‘krak,
+Sevinching toshdi qirg‘oqdan,
+Tilim charchar, ajab, gohi
+Seni tarjima qilmoqdan.
+Sen, ey sen – o‘ynoqi dilbar,
+Zafardan izla yoringni.
+To‘lib qayna, toshib o‘yna,
+Tirikman, kuyla boringni!
+Itoat et! Agar sendan
+Vatan rozi emas bo‘lsa,
+Yoril, chaqmoqqa aylan sen,
+Yoril! Mayli, tamom o‘lsam!`
+},
+
+{
+ title:"Bahor keldi seni so‘roqlab",
+ author:"Zulfiya",
+ text:`Salqin saharlarda, bodom gulida,
+Binafsha labida, yerlarda bahor,
+Qushlarning parvozi, yellarning nozi,
+Baxmal vodiylarda, qirlarda bahor…
+Qancha sevar eding, bag‘rim, bahorni,
+O‘rik gullarining eding maftuni.
+Har uyg‘ongan kurtak hayot bergan kabi
+Ko‘zlaringga surtib o‘parding uni.
+Mana, qimmatligim, yana bahor kelib,
+Seni izlab yurdi, kezdi sarsari.
+Qishning yoqasidan tutib so‘radi seni,
+U ham yosh to‘kdi-yu, chekildi nari.
+Seni izlar ekan, bo‘lib shabboda,
+Sen yurgan bog‘larni qidirib chiqdi.
+Yozib ko‘rsatay deb husn-ko‘rkini,
+Yashil qirg‘oqlarni qidirib chiqdi.
+Topmay, sabri tugab bo‘ron bo‘ldi-yu,
+Jarliklarga olib ketdi boshini.
+Farhod tog‘laridan daraging izlab,
+Soylarga qulatdi tog‘ning toshini.
+Qirlarga ilk chiqqan qo‘ychivonlardan
+Qayda shoir, deya ayladi so‘roq.
+Barida sukunat, ma’yuslik ko‘rib,
+Horib-charchab keldi, toqatlari toq…
+So‘ngra jilo bo‘lib kirdi yotog‘imga,
+Hulkar va Omonning o‘pdi yuzidan,
+Singib yosh kuydirgan za’far yonog‘imga
+Sekin xabar berdi menga o‘zidan.
+Lekin yotog‘imda seni topolmay,
+Bir nuqtada qoldi uzoq tikilib.
+Yana yel bo‘ldi-yu, kezib sarsari,
+Mendan so‘ray ketdi qalbimni tilib:
+«Qani men kelganda kulib qarshilab,
+Qo‘shig‘i mavjlanib bir daryo oqqan,
+«Baxtim bormi deya, yakkash so‘roqlab».
+Meni she’rga o‘rab suqlanib boqqan?
+O‘rik gullariga to‘ymaydi nega,
+Yelda hilpiratib jingala sochin?
+Nega men keltirgan sho‘x nashidaga
+Peshvoz chiqmaydi u yozib qulochin?
+Qanday ishqqa to‘lib boqardi tongga,
+Kamol toptirardi keng xayolimni.
+Uning rangdor, jozib qo‘shig‘ida
+Mudom ko‘rar edim o‘z jamolimni.
+Qani o‘sha kuychi, xayolchan yigit?
+Nechun ko‘zingda yosh, turib qolding lol?
+Nechun qora libos, sochlaringda oq,
+Nechun bu ko‘klamda sen parishonhol?»
+Qanday javob aytay, loldir tillarim,
+Baridan tutdim-u, keldim qoshingga.
+U ham g‘aming bilan kezdi aftoda,
+Boqib turolmayin qabring toshiga.
+Alamdan tutoqib daraxtga ko‘chdi,
+Kurtakni uyg‘otib so‘yladi g‘amnok.
+Sening yoding bilan yelib beqaror,
+Gullar g‘unchasini etdilar chok-chok.
+Gulu rayhonlarning taraldi atri,
+Samoni qopladi mayin bir qo‘shiq.
+Bu qo‘shiq naqadar oshino, yaqin,
+Naqadar hayotbaxsh, otashga to‘liq.
+Bahorga burkangan, sen sevgan elda
+Ovozing yangradi jo‘shqin, zabardast.
+O‘lmagan ekansan, jonim, sen hayot,
+Men ham hali sensiz olmadim nafas.
+Hijroning qalbimda, sozing qo‘limda,
+Hayotni kuylayman, chekinar alam.
+Tunlar tushimdasan, kunduz yodimda,
+Men hayot ekanman, hayotsan sen ham!`
+}
+
+];
+
+// ===================================
+//  ASAR VA PDF FAYLLAR
+// ===================================
+
+const books = [
+
+{
+ title:"5-sinf",
+ author:"Matematika",
+ pdf:"matematika5.pdf"
+},
+
+{
+ title:"5-sinf",
+ author:"Tarixdan hikoyalar",
+ pdf:"tarix5.pdf"
+},
+
+{
+ title:"5-sinf",
+ author:"Onatili",
+ pdf:"onatili5.pdf"
+},
+
+{
+ title:"6-sinf",
+ author:"Matematika",
+ pdf:"matematika6.pdf"
+},
+
+{
+ title:"6-sinf",
+ author:"Ona tili",
+ pdf:"onatili6.pdf"
+},
+ {
+ title:"-sinf",
+ author:"",
+ pdf:".pdf"
+},
+  {
+ title:"-sinf",
+ author:"",
+ pdf:".pdf"
+},
+  {
+ title:"-sinf",
+ author:"",
+ pdf:".pdf"
+},
+  {
+ title:"-sinf",
+ author:"",
+ pdf:".pdf"
+},
+  {
+ title:"-sinf",
+ author:"",
+ pdf:".pdf"
+},
+  {
+ title:"-sinf",
+ author:"",
+ pdf:".pdf"
+},
+ {
+ title:"-sinf",
+ author:"",
+ pdf:".pdf"
+}, 
+ {
+ title:"-sinf",
+ author:"",
+ pdf:".pdf"
+},
+
+];
+
+// ===================================
+// BO'LIMLARNI ALMASHTIRISH
+// ===================================
+
+function showSection(id){
+ document.querySelectorAll(".section").forEach(s=>{
+  s.classList.remove("active");
+ });
+ document.getElementById(id).classList.add("active");
+}
+
+// ===================================
+// SHE'RLARNI CHIQARISH
+// ===================================
+
+function renderPoems(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const grid=document.getElementById("poemGrid");
+ grid.innerHTML="";
+
+ poems.forEach((p,i)=>{
+  if((p.title+" "+p.author).toLowerCase().includes(q)){
+   grid.innerHTML+=`
+    <div class="card" onclick="openPoem(${i})">
+     <div class="icon">📜</div>
+     <h3>${p.title}</h3>
+     <p>${p.author}</p>
+     <b>O‘qish →</b>
+    </div>
+   `;
+  }
+ });
+}
+
+// ===================================
+// SHE'RNI OCHISH
+// ===================================
+
+function openPoem(i){
+ const p=poems[i];
+ document.getElementById("poemTitle").textContent=p.title;
+ document.getElementById("poemAuthor").textContent=p.author;
+ document.getElementById("poemText").textContent=p.text;
+ document.getElementById("poemModal").classList.add("show");
+}
+
+function closePoem(){
+ document.getElementById("poemModal").classList.remove("show");
+}
+
+// ===================================
+// ASARLARNI CHIQARISH
+// ===================================
+
+function renderBooks(){
+ const grid=document.getElementById("bookGrid");
+ grid.innerHTML="";
+
+ books.forEach((b,i)=>{
+  grid.innerHTML+=`
+   <div class="card" onclick="openPdf(${i})">
+    <div class="icon">📕</div>
+    <h3>${b.title}</h3>
+    <p>${b.author}</p>
+    <b>PDFni o‘qish →</b>
+   </div>
+  `;
+ });
+}
+
+// ===================================
+// PDF OCHISH
+// ===================================
+
+function openPdf(i){
+ const b=books[i];
+
+ document.getElementById("pdfTitle").textContent=b.title;
+ document.getElementById("pdfFrame").src=b.pdf;
+ document.getElementById("pdfModal").classList.add("show");
+}
+
+function closePdf(){
+ document.getElementById("pdfModal").classList.remove("show");
+ document.getElementById("pdfFrame").src="";
+}
+
+// ===================================
+// QIDIRUV
+// ===================================
+
+document.getElementById("search").addEventListener("input",renderPoems);
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){
+  closePoem();
+  closePdf();
+ }
+});
+
+renderPoems();
+renderBooks();
+
+</script>
+</body>
+</html>
